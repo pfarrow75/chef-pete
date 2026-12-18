@@ -1,19 +1,15 @@
 import { filterRecipes, uniqueTags } from './list.js';
+import { OFFLINE_MESSAGE, renderMessage } from './render-helpers.js';
 
-async function loadRecipes() {
-  const res = await fetch('recipes/index.json');
-  return res.json();
-}
-
-function renderTags(tags, container, onPick, active) {
+function renderTags(doc, tags, container, onPick, active) {
   container.innerHTML = '';
-  const allBtn = document.createElement('button');
+  const allBtn = doc.createElement('button');
   allBtn.textContent = 'All';
   allBtn.setAttribute('aria-pressed', String(!active));
   allBtn.addEventListener('click', () => onPick(null));
   container.appendChild(allBtn);
   for (const tag of tags) {
-    const btn = document.createElement('button');
+    const btn = doc.createElement('button');
     btn.textContent = tag;
     btn.setAttribute('aria-pressed', String(tag === active));
     btn.addEventListener('click', () => onPick(tag));
@@ -21,48 +17,71 @@ function renderTags(tags, container, onPick, active) {
   }
 }
 
-function renderCards(recipes, container) {
+function renderCards(doc, recipes, container) {
   container.innerHTML = '';
   if (recipes.length === 0) {
-    const empty = document.createElement('p');
-    empty.className = 'empty';
-    empty.textContent = 'No recipes match.';
-    container.appendChild(empty);
+    renderMessage(doc, container, 'No recipes match.');
     return;
   }
   for (const recipe of recipes) {
-    const card = document.createElement('a');
+    const card = doc.createElement('a');
     card.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
     card.className = 'card';
     card.style.setProperty('--hero', recipe.heroColor);
-    card.innerHTML = `
-      <span class="swatch"></span>
-      <span class="title">${recipe.title}</span>
-      <span class="tags">${recipe.tags.join(', ')}</span>
-    `;
+    const swatch = doc.createElement('span');
+    swatch.className = 'swatch';
+    const title = doc.createElement('span');
+    title.className = 'title';
+    title.textContent = recipe.title;
+    const tags = doc.createElement('span');
+    tags.className = 'tags';
+    tags.textContent = recipe.tags.join(', ');
+    card.append(swatch, title, tags);
     container.appendChild(card);
   }
 }
 
-async function main() {
-  const recipes = await loadRecipes();
-  const listEl = document.getElementById('list');
-  const searchEl = document.getElementById('search');
-  const tagsEl = document.getElementById('tags');
+export async function initApp(doc, fetchImpl) {
+  const listEl = doc.getElementById('list');
+  const searchEl = doc.getElementById('search');
+  const tagsEl = doc.getElementById('tags');
+
+  let recipes;
+  try {
+    const res = await fetchImpl('recipes/index.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    recipes = await res.json();
+  } catch {
+    renderMessage(doc, listEl, OFFLINE_MESSAGE);
+    tagsEl.innerHTML = '';
+    return;
+  }
 
   let activeTag = null;
 
   function refresh() {
     const filtered = filterRecipes(recipes, { query: searchEl.value, tag: activeTag });
-    renderCards(filtered, listEl);
-    renderTags(uniqueTags(recipes), tagsEl, (tag) => {
-      activeTag = tag;
-      refresh();
-    }, activeTag);
+    renderCards(doc, filtered, listEl);
+    renderTags(
+      doc,
+      uniqueTags(recipes),
+      tagsEl,
+      (tag) => {
+        activeTag = tag;
+        refresh();
+      },
+      activeTag
+    );
   }
 
   searchEl.addEventListener('input', refresh);
   refresh();
 }
 
-main();
+/* c8 ignore start -- exercised only in a real browser, not under node --test */
+if (typeof document !== 'undefined' && !globalThis.__CHEFPETE_TEST__) {
+  initApp(document, (...args) => fetch(...args)).catch((err) => {
+    console.error('chefpete: initApp failed', err);
+  });
+}
+/* c8 ignore stop */

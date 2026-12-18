@@ -1,9 +1,6 @@
 import { groupBySection, flattenCombined, renderSteps } from './recipe-view.js';
 import { setChecked } from './store.js';
-
-function getRecipeId() {
-  return new URLSearchParams(location.search).get('id');
-}
+import { OFFLINE_MESSAGE, renderMessage } from './render-helpers.js';
 
 function applicableWarnings(recipe, servings) {
   return recipe.warnings.filter(
@@ -11,34 +8,40 @@ function applicableWarnings(recipe, servings) {
   );
 }
 
-function renderIngredients(recipe, servings, view, container) {
+function renderIngredients(doc, recipe, servings, view, container) {
   container.innerHTML = '';
-  const rowsList = view === 'shopping'
+  const groups = view === 'shopping'
     ? [{ name: null, rows: flattenCombined(recipe, servings) }]
     : groupBySection(recipe, servings);
 
-  for (const group of rowsList) {
+  for (const group of groups) {
     if (group.name) {
-      const heading = document.createElement('div');
+      const heading = doc.createElement('div');
       heading.className = 'section-heading';
-      heading.textContent = group.name;
+      heading.textContent = recipe.optionalSections.includes(group.name)
+        ? `${group.name} (optional)`
+        : group.name;
       container.appendChild(heading);
     }
-    const list = document.createElement('ul');
+    const list = doc.createElement('ul');
     list.className = 'ing-list';
     for (const row of group.rows) {
-      const item = document.createElement('li');
+      const item = doc.createElement('li');
       item.className = row.checked ? 'done' : '';
-      const label = document.createElement('label');
-      const checkbox = document.createElement('input');
+      const label = doc.createElement('label');
+      const checkbox = doc.createElement('input');
       checkbox.type = 'checkbox';
       checkbox.checked = row.checked;
+      // toggle in place rather than re-rendering the whole list from inside
+      // its own change handler — re-rendering here destroys the element
+      // that dispatched the event, a known source of swallowed taps on iOS
+      // (review finding I9).
       checkbox.addEventListener('change', () => {
         for (const rowId of row.rowIds) setChecked(recipe.id, rowId, checkbox.checked);
-        renderIngredients(recipe, servings, view, container);
+        item.className = checkbox.checked ? 'done' : '';
       });
       label.appendChild(checkbox);
-      label.appendChild(document.createTextNode(` ${row.displayAmount} ${row.name}`));
+      label.appendChild(doc.createTextNode(` ${row.displayAmount} ${row.name}`));
       item.appendChild(label);
       list.appendChild(item);
     }
@@ -46,11 +49,11 @@ function renderIngredients(recipe, servings, view, container) {
   }
 }
 
-function renderMethod(recipe, servings, container) {
+function renderMethod(doc, recipe, servings, container) {
   container.innerHTML = '';
-  const list = document.createElement('ol');
+  const list = doc.createElement('ol');
   for (const step of renderSteps(recipe, servings)) {
-    const item = document.createElement('li');
+    const item = doc.createElement('li');
     item.textContent = step;
     list.appendChild(item);
   }
@@ -63,29 +66,41 @@ function renderWarnings(recipe, servings, container) {
   container.textContent = matches.map((w) => w.message).join(' ');
 }
 
-async function main() {
-  const id = getRecipeId();
-  const res = await fetch(`recipes/${id}.json`);
-  const recipe = await res.json();
+export async function initRecipePage(doc, fetchImpl, search) {
+  const id = new URLSearchParams(search).get('id');
+  const titleEl = doc.getElementById('title');
+  const presetsEl = doc.getElementById('presets');
+  const ingEl = doc.getElementById('ingredients');
+  const methodEl = doc.getElementById('method');
+  const warnEl = doc.getElementById('warnings');
+  const sectionBtn = doc.getElementById('view-section');
+  const shoppingBtn = doc.getElementById('view-shopping');
 
-  document.getElementById('title').textContent = recipe.title;
-  document.title = recipe.title;
-  document.documentElement.style.setProperty('--hero', recipe.heroColor);
-  document.documentElement.style.setProperty('--accent', recipe.accentColor);
+  let recipe;
+  try {
+    if (!id) throw new Error('no recipe id in URL');
+    const res = await fetchImpl(`recipes/${id}.json`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    recipe = await res.json();
+  } catch {
+    renderMessage(doc, ingEl, OFFLINE_MESSAGE);
+    methodEl.innerHTML = '';
+    presetsEl.innerHTML = '';
+    warnEl.hidden = true;
+    return;
+  }
+
+  titleEl.textContent = recipe.title;
+  doc.title = recipe.title;
+  doc.documentElement.style.setProperty('--hero', recipe.heroColor);
+  doc.documentElement.style.setProperty('--accent', recipe.accentColor);
 
   let servings = recipe.startServings;
   let view = 'section';
 
-  const presetsEl = document.getElementById('presets');
-  const ingEl = document.getElementById('ingredients');
-  const methodEl = document.getElementById('method');
-  const warnEl = document.getElementById('warnings');
-  const sectionBtn = document.getElementById('view-section');
-  const shoppingBtn = document.getElementById('view-shopping');
-
   function refresh() {
-    renderIngredients(recipe, servings, view, ingEl);
-    renderMethod(recipe, servings, methodEl);
+    renderIngredients(doc, recipe, servings, view, ingEl);
+    renderMethod(doc, recipe, servings, methodEl);
     renderWarnings(recipe, servings, warnEl);
     sectionBtn.setAttribute('aria-pressed', String(view === 'section'));
     shoppingBtn.setAttribute('aria-pressed', String(view === 'shopping'));
@@ -93,7 +108,7 @@ async function main() {
 
   presetsEl.innerHTML = '';
   for (const preset of recipe.presets) {
-    const btn = document.createElement('button');
+    const btn = doc.createElement('button');
     btn.textContent = String(preset);
     btn.setAttribute('aria-pressed', String(preset === servings));
     btn.addEventListener('click', () => {
@@ -104,10 +119,22 @@ async function main() {
     presetsEl.appendChild(btn);
   }
 
-  sectionBtn.addEventListener('click', () => { view = 'section'; refresh(); });
-  shoppingBtn.addEventListener('click', () => { view = 'shopping'; refresh(); });
+  sectionBtn.addEventListener('click', () => {
+    view = 'section';
+    refresh();
+  });
+  shoppingBtn.addEventListener('click', () => {
+    view = 'shopping';
+    refresh();
+  });
 
   refresh();
 }
 
-main();
+/* c8 ignore start -- exercised only in a real browser, not under node --test */
+if (typeof document !== 'undefined' && !globalThis.__CHEFPETE_TEST__) {
+  initRecipePage(document, (...args) => fetch(...args), location.search).catch((err) => {
+    console.error('chefpete: initRecipePage failed', err);
+  });
+}
+/* c8 ignore stop */

@@ -1,4 +1,11 @@
-const SHELL_CACHE = 'chefpete-shell-v2';
+import { isRecipeRequest, shellMatchOptions } from './js/sw-routes.js';
+
+// Bump this on any change to a shipped shell file (css/js/html/fonts) —
+// the cache is named from it, so a new version re-installs and replaces
+// the old cached files. Without this, an installed phone never sees a fix
+// (review finding I6).
+const VERSION = 'v3';
+const SHELL_CACHE = `chefpete-shell-${VERSION}`;
 const RECIPE_CACHE = 'chefpete-recipes-v1';
 
 const SHELL_FILES = [
@@ -16,6 +23,8 @@ const SHELL_FILES = [
   'js/scale.js',
   'js/store.js',
   'js/schema.js',
+  'js/sw-routes.js',
+  'js/render-helpers.js',
   'fonts/archivo-800.woff2',
   'fonts/inter-400.woff2',
   'fonts/inter-600.woff2',
@@ -31,13 +40,29 @@ async function recipeFiles() {
   }
 }
 
+async function addAllSettled(cache, urls) {
+  const results = await Promise.allSettled(urls.map((url) => cache.add(url)));
+  const failed = results
+    .map((result, i) => (result.status === 'rejected' ? urls[i] : null))
+    .filter(Boolean);
+  if (failed.length) {
+    console.warn('chefpete sw: failed to cache', failed);
+  }
+  return failed;
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const shellCache = await caches.open(SHELL_CACHE);
+      // the shell is the app itself — every file here must be present, or
+      // the install fails loudly rather than shipping a half-working app.
       await shellCache.addAll(SHELL_FILES);
+
       const recipeCache = await caches.open(RECIPE_CACHE);
-      await recipeCache.addAll(await recipeFiles());
+      // recipe files are best-effort: one bad id shouldn't block the whole
+      // install (review finding I11 — addAll was previously all-or-nothing).
+      await addAllSettled(recipeCache, await recipeFiles());
     })()
   );
   self.skipWaiting();
@@ -57,16 +82,12 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-function isRecipeRequest(url) {
-  return new URL(url).pathname.includes('/recipes/');
-}
-
 self.addEventListener('fetch', (event) => {
   const { request } = event;
 
   if (isRecipeRequest(request.url)) {
-    // network-first, falling back to cache, so a later recipe edit shows up online
-    // but the app still works fully offline.
+    // network-first, falling back to cache, so a later recipe edit shows up
+    // online but the app still works fully offline.
     event.respondWith(
       fetch(request)
         .then((response) => {
@@ -74,11 +95,17 @@ self.addEventListener('fetch', (event) => {
           caches.open(RECIPE_CACHE).then((cache) => cache.put(request, copy));
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(async () => {
+          const cached = await caches.match(request);
+          return cached || Response.error();
+        })
     );
     return;
   }
 
-  // shell files: cache-first
-  event.respondWith(caches.match(request).then((cached) => cached || fetch(request)));
+  // shell files: cache-first, ignoring the query string — recipe.html?id=X
+  // must still hit the precached "recipe.html" entry (review finding C1).
+  event.respondWith(
+    caches.match(request, shellMatchOptions(request.url)).then((cached) => cached || fetch(request))
+  );
 });
