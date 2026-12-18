@@ -4,7 +4,7 @@ import { isRecipeRequest, shellMatchOptions } from './js/sw-routes.js';
 // the cache is named from it, so a new version re-installs and replaces
 // the old cached files. Without this, an installed phone never sees a fix
 // (review finding I6).
-const VERSION = 'v4';
+const VERSION = 'v5';
 const SHELL_CACHE = `chefpete-shell-${VERSION}`;
 const RECIPE_CACHE = 'chefpete-recipes-v1';
 
@@ -21,7 +21,7 @@ const SHELL_FILES = [
   'js/list.js',
   'js/recipe-view.js',
   'js/scale.js',
-  'js/store.js',
+  'js/sync-store.js',
   'js/schema.js',
   'js/sw-routes.js',
   'js/render-helpers.js',

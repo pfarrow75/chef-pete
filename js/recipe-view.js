@@ -1,5 +1,4 @@
 import { scaleAmount, formatAmount } from './scale.js';
-import { getChecked } from './store.js';
 
 // "fixed"/"ref" rows come in two shapes in the source data:
 //  - label-style: `unit` carries the entire display text (e.g. unit:"Pinch"
@@ -34,8 +33,7 @@ function scaleRow(row, baseServings, servings, checkedSet, rowId) {
   };
 }
 
-export function groupBySection(recipe, servings) {
-  const checkedSet = getChecked(recipe.id);
+export function groupBySection(recipe, servings, checkedSet = new Set()) {
   return recipe.sections.map((section, sectionIndex) => ({
     name: section.name,
     rows: section.ingredients.map((row, ingredientIndex) =>
@@ -44,8 +42,7 @@ export function groupBySection(recipe, servings) {
   }));
 }
 
-export function flattenCombined(recipe, servings) {
-  const checkedSet = getChecked(recipe.id);
+export function flattenCombined(recipe, servings, checkedSet = new Set()) {
   const rows = [];
   const mergedIndexByKey = new Map();
 

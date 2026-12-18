@@ -2,18 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 
-function installLocalStoragePolyfill() {
-  const data = new Map();
-  globalThis.localStorage = {
-    getItem: (key) => (data.has(key) ? data.get(key) : null),
-    setItem: (key, value) => data.set(key, String(value)),
-    removeItem: (key) => data.delete(key),
-  };
-}
-
-installLocalStoragePolyfill();
 globalThis.__CHEFPETE_TEST__ = true;
 const { initRecipePage } = await import('../js/recipe.js');
+
+function fakeChecklistStore() {
+  const checked = new Set();
+  return {
+    getChecked: async () => new Set(checked),
+    setChecked: async (_recipeId, rowId, isChecked) => {
+      if (isChecked) checked.add(rowId);
+      else checked.delete(rowId);
+    },
+  };
+}
 
 const SHELL_HTML = `
   <h1 id="title"></h1>
@@ -61,14 +62,14 @@ function fixtureRecipe() {
 
 test('renders an explicit message when the recipe fetch fails (review finding C2 / Review Focus #4)', async () => {
   const doc = makeDom();
-  await initRecipePage(doc, async () => ({ ok: false, status: 404 }), '?id=fixture');
+  await initRecipePage(doc, async () => ({ ok: false, status: 404 }), '?id=fixture', fakeChecklistStore());
   assert.match(doc.getElementById('ingredients').textContent, /connect once to finish installing/);
 });
 
 test('renders the recipe title, ingredients, and an optional-section label', async () => {
   const doc = makeDom();
   const recipe = fixtureRecipe();
-  await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture');
+  await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture', fakeChecklistStore());
   assert.equal(doc.getElementById('title').textContent, 'Fixture Recipe');
   assert.match(doc.getElementById('ingredients').textContent, /Optional heat \(optional\)/);
 });
@@ -76,7 +77,7 @@ test('renders the recipe title, ingredients, and an optional-section label', asy
 test('renders the lede and meta facts (review finding I1 — these were dropped from the port entirely)', async () => {
   const doc = makeDom();
   const recipe = fixtureRecipe();
-  await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture');
+  await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture', fakeChecklistStore());
   assert.equal(doc.getElementById('lede').textContent, 'A short, appetizing description of the dish.');
   assert.deepEqual(
     [...doc.querySelectorAll('#meta li')].map((li) => li.textContent),
@@ -87,9 +88,13 @@ test('renders the lede and meta facts (review finding I1 — these were dropped 
 test('clicking a servings preset rescales the visible ingredient amounts', async () => {
   const doc = makeDom();
   const recipe = fixtureRecipe();
-  await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture');
+  await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture', fakeChecklistStore());
   const sixBtn = [...doc.querySelectorAll('#presets button')].find((b) => b.textContent === '6');
   sixBtn.click();
+  // the click handler's refresh() is async (it awaits checklistStore.getChecked
+  // first) but the handler itself fires-and-forgets it, so give pending
+  // microtasks a turn before asserting on the re-rendered DOM.
+  await new Promise((resolve) => setTimeout(resolve, 0));
   assert.match(doc.getElementById('ingredients').textContent, /3 cloves garlic/); // 2 * 6/4
   assert.match(doc.getElementById('warnings').textContent, /Use a bigger pot/);
 });
@@ -97,7 +102,7 @@ test('clicking a servings preset rescales the visible ingredient amounts', async
 test('checking an ingredient toggles it in place without destroying the checkbox node (review finding I9)', async () => {
   const doc = makeDom();
   const recipe = fixtureRecipe();
-  await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture');
+  await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture', fakeChecklistStore());
   const checkbox = doc.querySelector('#ingredients input[type=checkbox]');
   const li = checkbox.closest('li');
   checkbox.checked = true;

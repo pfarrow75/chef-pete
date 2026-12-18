@@ -1,19 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { scaleAmount, formatAmount } from '../js/scale.js';
-
-function installLocalStoragePolyfill() {
-  const data = new Map();
-  globalThis.localStorage = {
-    getItem: (key) => (data.has(key) ? data.get(key) : null),
-    setItem: (key, value) => data.set(key, String(value)),
-    removeItem: (key) => data.delete(key),
-  };
-}
-
-installLocalStoragePolyfill();
-const { groupBySection, flattenCombined, renderSteps } = await import('../js/recipe-view.js');
-const { setChecked } = await import('../js/store.js');
+import { groupBySection, flattenCombined, renderSteps } from '../js/recipe-view.js';
 
 function fixtureRecipe() {
   return {
@@ -102,9 +90,9 @@ test('"fixed"/"ref" rows with a real measurement unit show amount+unit literally
 
 test('checked state survives across groupBySection and flattenCombined at different servings', () => {
   const recipe = fixtureRecipe();
-  setChecked(recipe.id, '0:1', true); // Marinade's "salt" row (unmerged — shoppingKey: null)
-  const grouped = groupBySection(recipe, 6);
-  const flattened = flattenCombined(recipe, 8);
+  const checkedSet = new Set(['0:1']); // Marinade's "salt" row (unmerged — shoppingKey: null)
+  const grouped = groupBySection(recipe, 6, checkedSet);
+  const flattened = flattenCombined(recipe, 8, checkedSet);
   assert.equal(grouped[0].rows[1].checked, true);
   const marinadeSalt = flattened.find((r) => r.name === 'salt' && r.rowIds.includes('0:1'));
   const riceSalt = flattened.find((r) => r.name === 'salt' && r.rowIds.includes('1:1'));

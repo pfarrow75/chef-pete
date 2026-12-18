@@ -1,6 +1,20 @@
 import { groupBySection, flattenCombined, renderSteps } from './recipe-view.js';
-import { setChecked } from './store.js';
+import { getChecked as syncGetChecked, setChecked as syncSetChecked } from './sync-store.js';
+import { getFirebaseDb } from './firebase-client.js';
 import { OFFLINE_MESSAGE, renderMessage } from './render-helpers.js';
+
+// TODO(Task 4): replace with the real signed-in uid from auth.js — until
+// sign-in lands, checklist writes against the real deployed rules fail
+// (permission-denied), which is expected and temporary for this one session.
+const PLACEHOLDER_UID = 'pending-auth';
+
+function defaultChecklistStore() {
+  const db = getFirebaseDb();
+  return {
+    getChecked: (recipeId) => syncGetChecked(db, PLACEHOLDER_UID, recipeId),
+    setChecked: (recipeId, rowId, checked) => syncSetChecked(db, PLACEHOLDER_UID, recipeId, rowId, checked),
+  };
+}
 
 function applicableWarnings(recipe, servings) {
   return recipe.warnings.filter(
@@ -8,11 +22,11 @@ function applicableWarnings(recipe, servings) {
   );
 }
 
-function renderIngredients(doc, recipe, servings, view, container) {
+function renderIngredients(doc, recipe, servings, view, container, checkedSet, checklistStore) {
   container.innerHTML = '';
   const groups = view === 'shopping'
-    ? [{ name: null, rows: flattenCombined(recipe, servings) }]
-    : groupBySection(recipe, servings);
+    ? [{ name: null, rows: flattenCombined(recipe, servings, checkedSet) }]
+    : groupBySection(recipe, servings, checkedSet);
 
   for (const group of groups) {
     if (group.name) {
@@ -37,7 +51,11 @@ function renderIngredients(doc, recipe, servings, view, container) {
       // that dispatched the event, a known source of swallowed taps on iOS
       // (review finding I9).
       checkbox.addEventListener('change', () => {
-        for (const rowId of row.rowIds) setChecked(recipe.id, rowId, checkbox.checked);
+        for (const rowId of row.rowIds) {
+          checklistStore.setChecked(recipe.id, rowId, checkbox.checked).catch((err) => {
+            console.error('chefpete: setChecked failed', err);
+          });
+        }
         item.className = checkbox.checked ? 'done' : '';
       });
       label.appendChild(checkbox);
@@ -66,7 +84,7 @@ function renderWarnings(recipe, servings, container) {
   container.textContent = matches.map((w) => w.message).join(' ');
 }
 
-export async function initRecipePage(doc, fetchImpl, search) {
+export async function initRecipePage(doc, fetchImpl, search, checklistStore = defaultChecklistStore()) {
   const id = new URLSearchParams(search).get('id');
   const titleEl = doc.getElementById('title');
   const ledeEl = doc.getElementById('lede');
@@ -107,8 +125,9 @@ export async function initRecipePage(doc, fetchImpl, search) {
   let servings = recipe.startServings;
   let view = 'section';
 
-  function refresh() {
-    renderIngredients(doc, recipe, servings, view, ingEl);
+  async function refresh() {
+    const checkedSet = await checklistStore.getChecked(recipe.id);
+    renderIngredients(doc, recipe, servings, view, ingEl, checkedSet, checklistStore);
     renderMethod(doc, recipe, servings, methodEl);
     renderWarnings(recipe, servings, warnEl);
     sectionBtn.setAttribute('aria-pressed', String(view === 'section'));
@@ -137,7 +156,7 @@ export async function initRecipePage(doc, fetchImpl, search) {
     refresh();
   });
 
-  refresh();
+  await refresh();
 }
 
 /* c8 ignore start -- exercised only in a real browser, not under node --test */
