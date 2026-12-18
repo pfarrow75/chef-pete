@@ -1,0 +1,257 @@
+{
+  "id": "hibachi",
+  "title": "Hibachi steak, veggies and fried rice",
+  "heroColor": "#c92a2a",
+  "accentColor": "#ffd43b",
+  "tags": [
+    "beef",
+    "japanese-inspired",
+    "meal-prep"
+  ],
+  "baseServings": 5,
+  "startServings": 4,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [
+    "Yum yum sauce (optional)"
+  ],
+  "buyingHints": {},
+  "warnings": [
+    {
+      "minServings": 6,
+      "maxServings": null,
+      "message": "At 6 people, sear the steak and fry the rice in batches so the pan stays hot."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Rice",
+      "ingredients": [
+        {
+          "amount": 2.5,
+          "unit": "cup",
+          "name": "long-grain or jasmine rice, uncooked (makes 3× cooked)",
+          "roundingRule": "frac",
+          "section": "Rice",
+          "shoppingKey": "rice"
+        }
+      ]
+    },
+    {
+      "name": "Garlic butter",
+      "ingredients": [
+        {
+          "amount": 8,
+          "unit": "tbsp",
+          "name": "butter, softened",
+          "roundingRule": "frac",
+          "section": "Garlic butter",
+          "shoppingKey": "butter"
+        },
+        {
+          "amount": 8,
+          "unit": "clove",
+          "name": "garlic, minced",
+          "roundingRule": "whole",
+          "section": "Garlic butter",
+          "shoppingKey": "garlic"
+        }
+      ]
+    },
+    {
+      "name": "Steak",
+      "ingredients": [
+        {
+          "amount": 2.5,
+          "unit": "lb",
+          "name": "sirloin steak, cut into 1-inch cubes",
+          "roundingRule": "quarter",
+          "section": "Steak",
+          "shoppingKey": "sirloin steak"
+        },
+        {
+          "amount": 1.5,
+          "unit": "tsp",
+          "name": "salt",
+          "roundingRule": "frac",
+          "section": "Steak",
+          "shoppingKey": "salt"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "black pepper",
+          "roundingRule": "frac",
+          "section": "Steak",
+          "shoppingKey": "black pepper"
+        },
+        {
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "neutral oil, divided",
+          "roundingRule": "frac",
+          "section": "Steak",
+          "shoppingKey": "neutral oil"
+        }
+      ]
+    },
+    {
+      "name": "Veggies",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "large yellow onion, in chunks",
+          "roundingRule": "half",
+          "section": "Veggies",
+          "shoppingKey": "yellow onion"
+        },
+        {
+          "amount": 2,
+          "unit": "",
+          "name": "medium zucchini, halved and sliced",
+          "roundingRule": "half",
+          "section": "Veggies",
+          "shoppingKey": "zucchini"
+        },
+        {
+          "amount": 8,
+          "unit": "oz",
+          "name": "mushrooms, sliced",
+          "roundingRule": "whole",
+          "section": "Veggies",
+          "shoppingKey": "mushrooms"
+        }
+      ]
+    },
+    {
+      "name": "Fried rice",
+      "ingredients": [
+        {
+          "amount": 1.5,
+          "unit": "cup",
+          "name": "frozen peas and carrots",
+          "roundingRule": "frac",
+          "section": "Fried rice",
+          "shoppingKey": "frozen peas and carrots"
+        },
+        {
+          "amount": 5,
+          "unit": "",
+          "name": "large eggs",
+          "roundingRule": "whole",
+          "section": "Fried rice",
+          "shoppingKey": "eggs"
+        },
+        {
+          "amount": 0.667,
+          "unit": "cup",
+          "name": "soy sauce, divided (see steps)",
+          "roundingRule": "frac",
+          "section": "Fried rice",
+          "shoppingKey": "soy sauce"
+        },
+        {
+          "amount": 2,
+          "unit": "tsp",
+          "name": "toasted sesame oil",
+          "roundingRule": "frac",
+          "section": "Fried rice",
+          "shoppingKey": "toasted sesame oil"
+        },
+        {
+          "amount": 4,
+          "unit": "",
+          "name": "green onions, sliced",
+          "roundingRule": "whole",
+          "section": "Fried rice",
+          "shoppingKey": "green onions"
+        }
+      ]
+    },
+    {
+      "name": "Yum yum sauce (optional)",
+      "ingredients": [
+        {
+          "amount": 0.75,
+          "unit": "cup",
+          "name": "mayonnaise (or half Greek yogurt)",
+          "roundingRule": "frac",
+          "section": "Yum yum sauce (optional)",
+          "shoppingKey": "mayonnaise"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "tomato paste",
+          "roundingRule": "frac",
+          "section": "Yum yum sauce (optional)",
+          "shoppingKey": "tomato paste"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "butter, melted",
+          "roundingRule": "frac",
+          "section": "Yum yum sauce (optional)",
+          "shoppingKey": "butter"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "sugar",
+          "roundingRule": "frac",
+          "section": "Yum yum sauce (optional)",
+          "shoppingKey": "sugar"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "garlic powder",
+          "roundingRule": "frac",
+          "section": "Yum yum sauce (optional)",
+          "shoppingKey": "garlic powder"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "paprika",
+          "roundingRule": "frac",
+          "section": "Yum yum sauce (optional)",
+          "shoppingKey": "paprika"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "rice vinegar",
+          "roundingRule": "frac",
+          "section": "Yum yum sauce (optional)",
+          "shoppingKey": "rice vinegar"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "water",
+          "roundingRule": "frac",
+          "section": "Yum yum sauce (optional)",
+          "shoppingKey": null
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Cook the rice ahead. Cook the rice and refrigerate it uncovered overnight. Same day: spread it on a sheet pan and chill 30 to 45 minutes.",
+    "Make garlic butter. Mash the butter with the garlic.",
+    "Prep. Season the steak with salt and pepper. Cut the veggies and set everything out.",
+    "Sear the steak. Heat <span data-s=\"1|tbsp|frac\"></span> oil until smoking. Sear the steak in batches, about 4 minutes total, then add <span data-s=\"2|tbsp|frac\"></span> soy sauce and about <span data-s=\"1.5|tbsp|frac\"></span> garlic butter, toss and remove. Leave it medium-rare to medium.",
+    "Cook the veggies. Add <span data-s=\"1|tbsp|frac\"></span> oil and cook the onion, zucchini and mushrooms on high about 6 minutes. Add <span data-s=\"2|tbsp|frac\"></span> soy sauce and about <span data-s=\"1.5|tbsp|frac\"></span> garlic butter, toss and remove.",
+    "Eggs and peas. Add the last <span data-s=\"1|tbsp|frac\"></span> oil and the peas and carrots, cook 2 minutes, push aside, scramble the eggs, and mix together.",
+    "Fry the rice. Add the cold rice and the rest of the garlic butter. Add <span data-s=\"4|tbsp|frac\"></span> soy sauce, then press flat and let it sizzle a minute at a time, about 6 minutes. Work in 2 batches if crowded.",
+    "Finish. Off the heat, stir in the sesame oil and green onions. Taste for soy.",
+    "Yum yum sauce. Whisk the sauce ingredients; chill an hour if you can."
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "id": "garlic-lime-steak",
+  "title": "Garlic-lime chuck steak with charred broccoli",
+  "heroColor": "#1f6b3a",
+  "accentColor": "#c0eb75",
+  "tags": [
+    "beef",
+    "meal-prep",
+    "under-45-minutes"
+  ],
+  "baseServings": 3,
+  "startServings": 3,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [
+    "Optional: cilantro green sauce",
+    "Optional: red wine pan sauce"
+  ],
+  "buyingHints": {
+    "lime juice": {
+      "unit": "tbsp",
+      "perUnit": 2,
+      "itemName": "lime"
+    }
+  },
+  "warnings": [
+    {
+      "minServings": 4,
+      "maxServings": null,
+      "message": "For 4 or more portions, sear the steak in batches so the pan stays hot. Cook times stay the same."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Steak and marinade",
+      "ingredients": [
+        {
+          "amount": 1.5,
+          "unit": "lb",
+          "name": "chuck steak",
+          "roundingRule": "quarter",
+          "section": "Steak and marinade",
+          "shoppingKey": "chuck steak"
+        },
+        {
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "lime juice",
+          "roundingRule": "frac",
+          "section": "Steak and marinade",
+          "shoppingKey": "lime juice"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "soy sauce (or Worcestershire)",
+          "roundingRule": "frac",
+          "section": "Steak and marinade",
+          "shoppingKey": "soy sauce"
+        },
+        {
+          "amount": 3,
+          "unit": "clove",
+          "name": "garlic, minced",
+          "roundingRule": "whole",
+          "section": "Steak and marinade",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 1,
+          "unit": "bunch",
+          "name": "cilantro: stems chopped for the marinade, leaves for the rice and topping",
+          "roundingRule": "half",
+          "section": "Steak and marinade",
+          "shoppingKey": "cilantro"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "ground cumin",
+          "roundingRule": "frac",
+          "section": "Steak and marinade",
+          "shoppingKey": "cumin"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "chili powder or smoked paprika",
+          "roundingRule": "frac",
+          "section": "Steak and marinade",
+          "shoppingKey": "chili powder"
+        },
+        {
+          "amount": 1.5,
+          "unit": "tsp",
+          "name": "kosher salt, rubbed on the steak",
+          "roundingRule": "frac",
+          "section": "Steak and marinade",
+          "shoppingKey": "kosher salt"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "black pepper",
+          "roundingRule": "frac",
+          "section": "Steak and marinade",
+          "shoppingKey": "black pepper"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "oil, plus more for the pan",
+          "roundingRule": "frac",
+          "section": "Steak and marinade",
+          "shoppingKey": "oil"
+        }
+      ]
+    },
+    {
+      "name": "Rice",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "head",
+          "name": "broccoli, cut into florets",
+          "roundingRule": "half",
+          "section": "Rice",
+          "shoppingKey": "broccoli"
+        },
+        {
+          "amount": 2,
+          "unit": "clove",
+          "name": "garlic, minced",
+          "roundingRule": "whole",
+          "section": "Rice",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "white wine (a splash)",
+          "roundingRule": "frac",
+          "section": "Rice",
+          "shoppingKey": "white wine"
+        },
+        {
+          "amount": 0,
+          "unit": "To taste",
+          "name": "salt",
+          "roundingRule": "fixed",
+          "section": "Rice",
+          "shoppingKey": null
+        }
+      ]
+    },
+    {
+      "name": "Cilantro-lime rice",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "rice",
+          "roundingRule": "frac",
+          "section": "Cilantro-lime rice",
+          "shoppingKey": "rice"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "lime juice",
+          "roundingRule": "frac",
+          "section": "Cilantro-lime rice",
+          "shoppingKey": "lime juice"
+        },
+        {
+          "amount": 0,
+          "unit": "Half",
+          "name": "the cilantro leaves (from above)",
+          "roundingRule": "ref",
+          "section": "Cilantro-lime rice",
+          "shoppingKey": null
+        },
+        {
+          "amount": 0,
+          "unit": "Pinch",
+          "name": "salt",
+          "roundingRule": "fixed",
+          "section": "Cilantro-lime rice",
+          "shoppingKey": null
+        }
+      ]
+    },
+    {
+      "name": "Optional: cilantro green sauce",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "handful",
+          "name": "cilantro leaves, finely chopped",
+          "roundingRule": "half",
+          "section": "Optional: cilantro green sauce",
+          "shoppingKey": "cilantro"
+        },
+        {
+          "amount": 2,
+          "unit": "clove",
+          "name": "garlic, grated",
+          "roundingRule": "whole",
+          "section": "Optional: cilantro green sauce",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "lime juice",
+          "roundingRule": "frac",
+          "section": "Optional: cilantro green sauce",
+          "shoppingKey": "lime juice"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "red wine vinegar or red wine",
+          "roundingRule": "frac",
+          "section": "Optional: cilantro green sauce",
+          "shoppingKey": "red wine vinegar"
+        },
+        {
+          "amount": 0.25,
+          "unit": "tsp",
+          "name": "red pepper flakes",
+          "roundingRule": "frac",
+          "section": "Optional: cilantro green sauce",
+          "shoppingKey": "red pepper flakes"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "salt",
+          "roundingRule": "frac",
+          "section": "Optional: cilantro green sauce",
+          "shoppingKey": null
+        },
+        {
+          "amount": 0.333,
+          "unit": "cup",
+          "name": "oil",
+          "roundingRule": "frac",
+          "section": "Optional: cilantro green sauce",
+          "shoppingKey": "oil"
+        }
+      ]
+    },
+    {
+      "name": "Optional: red wine pan sauce",
+      "ingredients": [
+        {
+          "amount": 0.25,
+          "unit": "cup",
+          "name": "red wine",
+          "roundingRule": "frac",
+          "section": "Optional: red wine pan sauce",
+          "shoppingKey": "red wine"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "soy sauce",
+          "roundingRule": "frac",
+          "section": "Optional: red wine pan sauce",
+          "shoppingKey": "soy sauce"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "butter",
+          "roundingRule": "frac",
+          "section": "Optional: red wine pan sauce",
+          "shoppingKey": "butter"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Marinate. Mix the lime juice, soy sauce, garlic, cilantro stems, cumin, chili powder, pepper and oil. Rub the salt all over both sides of the steak, then coat it in the marinade and let it sit about 20 minutes. The lime helps tenderize the chuck.",
+    "Start the rice. Cook the rice while the steak marinates. When done, fluff with the lime juice, half the cilantro leaves and a pinch of salt.",
+    "Sear. Pat the steak dry and sear in a very hot, lightly oiled pan, 4–5 minutes per side for medium. Rest 5 minutes. Making the pan sauce? Do it now, before the broccoli.",
+    "Char the broccoli. In the same pan over high heat, cook the florets 3–4 minutes until charred in spots. Add the garlic and white wine, then cover for 2 minutes to steam. Season with salt.",
+    "Slice and serve. Slice the steak thin against the grain and top with the remaining cilantro and a sprinkle of flaky salt if you have it. Slicing against the grain is what keeps chuck tender."
+  ]
+}

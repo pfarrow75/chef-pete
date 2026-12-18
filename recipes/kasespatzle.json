@@ -1,0 +1,129 @@
+{
+  "id": "kasespatzle",
+  "title": "Käsespätzle",
+  "heroColor": "#1f4d36",
+  "accentColor": "#f2b705",
+  "tags": [
+    "vegetarian",
+    "german",
+    "comfort"
+  ],
+  "baseServings": 4,
+  "startServings": 4,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [],
+  "buyingHints": {},
+  "warnings": [
+    {
+      "minServings": 7,
+      "maxServings": null,
+      "message": "Above 6 portions, cook the spätzle in more batches and use two baking dishes. Cook times stay the same."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Spätzle",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "cup",
+          "name": "all-purpose flour",
+          "roundingRule": "frac",
+          "section": "Spätzle",
+          "shoppingKey": "all-purpose flour"
+        },
+        {
+          "amount": 4,
+          "unit": "",
+          "name": "large eggs",
+          "roundingRule": "whole",
+          "section": "Spätzle",
+          "shoppingKey": "large eggs"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "milk or sparkling water, plus a splash if needed",
+          "roundingRule": "frac",
+          "section": "Spätzle",
+          "shoppingKey": "milk or sparkling water"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "salt",
+          "roundingRule": "frac",
+          "section": "Spätzle",
+          "shoppingKey": "salt"
+        },
+        {
+          "amount": 0,
+          "unit": "Pinch",
+          "name": "of nutmeg",
+          "roundingRule": "fixed",
+          "section": "Spätzle",
+          "shoppingKey": null
+        }
+      ]
+    },
+    {
+      "name": "Onions and cheese",
+      "ingredients": [
+        {
+          "amount": 3,
+          "unit": "",
+          "name": "medium yellow onions, thinly sliced",
+          "roundingRule": "half",
+          "section": "Onions and cheese",
+          "shoppingKey": "medium yellow onions"
+        },
+        {
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "butter, plus a little for the dish",
+          "roundingRule": "frac",
+          "section": "Onions and cheese",
+          "shoppingKey": "butter"
+        },
+        {
+          "amount": 7,
+          "unit": "oz",
+          "name": "Gruyère, grated",
+          "roundingRule": "oz",
+          "section": "Onions and cheese",
+          "shoppingKey": "gruyère"
+        },
+        {
+          "amount": 3.5,
+          "unit": "oz",
+          "name": "Emmental or Swiss, grated",
+          "roundingRule": "oz",
+          "section": "Onions and cheese",
+          "shoppingKey": "emmental or swiss"
+        },
+        {
+          "amount": 0,
+          "unit": "To taste",
+          "name": "chives or parsley, chopped, and black pepper",
+          "roundingRule": "fixed",
+          "section": "Onions and cheese",
+          "shoppingKey": null
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Start the onions. Melt two-thirds of the butter in a skillet over medium-low heat. Add the onions with a pinch of salt and cook, stirring now and then, 25 to 30 minutes until deep golden.",
+    "Make the batter. Whisk the flour, salt and nutmeg. Add the eggs and milk and beat hard with a wooden spoon 2 to 3 minutes until thick, smooth and bubbly. It should drip slowly off the spoon. Rest 10 to 15 minutes.",
+    "Heat the oven and water. Set the oven to 400°F (200°C) and bring a big pot of well-salted water to a boil.",
+    "Cook the spätzle. Working in 3 to 4 batches, push batter through a spätzle press, large-holed colander or box grater into the boiling water. When they float, give them 30 seconds more, then lift out with a slotted spoon and drain.",
+    "Layer. Butter an oven-safe dish. Layer hot spätzle, a handful of cheese and some onions, cracking pepper between layers. Finish with cheese on top.",
+    "Bake. Bake 8 to 10 minutes until the cheese is melted and bubbling at the edges.",
+    "Finish. Top with the remaining onions and the chives and serve right away."
+  ]
+}

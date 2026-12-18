@@ -1,0 +1,243 @@
+{
+  "id": "braciole-sunday-gravy",
+  "title": "Braciole in Sunday gravy",
+  "heroColor": "#a61e1e",
+  "accentColor": "#ffd43b",
+  "tags": [
+    "beef",
+    "italian",
+    "wildcard"
+  ],
+  "baseServings": 4,
+  "startServings": 2,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [
+    "To finish (optional)"
+  ],
+  "buyingHints": {},
+  "warnings": [
+    {
+      "minServings": 6,
+      "maxServings": null,
+      "message": "At 6 people, make two rolls and brown them one at a time so the pot stays hot."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Braciole",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "lb",
+          "name": "flank steak, butterflied and pounded to ¼ inch",
+          "roundingRule": "quarter",
+          "section": "Braciole",
+          "shoppingKey": "flank steak"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "kosher salt",
+          "roundingRule": "frac",
+          "section": "Braciole",
+          "shoppingKey": "kosher salt"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "black pepper",
+          "roundingRule": "frac",
+          "section": "Braciole",
+          "shoppingKey": "black pepper"
+        }
+      ]
+    },
+    {
+      "name": "Filling",
+      "ingredients": [
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "plain breadcrumbs",
+          "roundingRule": "frac",
+          "section": "Filling",
+          "shoppingKey": "breadcrumbs"
+        },
+        {
+          "amount": 0.75,
+          "unit": "cup",
+          "name": "Pecorino Romano, grated",
+          "roundingRule": "frac",
+          "section": "Filling",
+          "shoppingKey": "Pecorino Romano"
+        },
+        {
+          "amount": 0.33,
+          "unit": "cup",
+          "name": "fresh parsley, chopped",
+          "roundingRule": "frac",
+          "section": "Filling",
+          "shoppingKey": "parsley"
+        },
+        {
+          "amount": 3,
+          "unit": "clove",
+          "name": "garlic, minced",
+          "roundingRule": "whole",
+          "section": "Filling",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "olive oil, for the filling",
+          "roundingRule": "frac",
+          "section": "Filling",
+          "shoppingKey": "olive oil"
+        },
+        {
+          "amount": 4,
+          "unit": "oz",
+          "name": "prosciutto, thinly sliced",
+          "roundingRule": "whole",
+          "section": "Filling",
+          "shoppingKey": "prosciutto"
+        },
+        {
+          "amount": 4,
+          "unit": "oz",
+          "name": "provolone, thinly sliced",
+          "roundingRule": "whole",
+          "section": "Filling",
+          "shoppingKey": "provolone"
+        }
+      ]
+    },
+    {
+      "name": "Gravy",
+      "ingredients": [
+        {
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "olive oil, for browning",
+          "roundingRule": "frac",
+          "section": "Gravy",
+          "shoppingKey": "olive oil"
+        },
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "yellow onion, finely diced",
+          "roundingRule": "whole",
+          "section": "Gravy",
+          "shoppingKey": "yellow onion"
+        },
+        {
+          "amount": 4,
+          "unit": "clove",
+          "name": "garlic, sliced",
+          "roundingRule": "whole",
+          "section": "Gravy",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "tomato paste",
+          "roundingRule": "frac",
+          "section": "Gravy",
+          "shoppingKey": "tomato paste"
+        },
+        {
+          "amount": 0.75,
+          "unit": "cup",
+          "name": "dry red wine, like Chianti",
+          "roundingRule": "frac",
+          "section": "Gravy",
+          "shoppingKey": "dry red wine"
+        },
+        {
+          "amount": 2,
+          "unit": "can",
+          "name": "crushed tomatoes, 28 oz (San Marzano if you can)",
+          "roundingRule": "whole",
+          "section": "Gravy",
+          "shoppingKey": "crushed tomatoes"
+        },
+        {
+          "amount": 1,
+          "unit": "1",
+          "name": "bay leaf",
+          "roundingRule": "fixed",
+          "section": "Gravy",
+          "shoppingKey": "bay leaf"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "dried oregano",
+          "roundingRule": "frac",
+          "section": "Gravy",
+          "shoppingKey": "dried oregano"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "red pepper flakes",
+          "roundingRule": "frac",
+          "section": "Gravy",
+          "shoppingKey": "red pepper flakes"
+        },
+        {
+          "amount": 6,
+          "unit": "",
+          "name": "fresh basil leaves",
+          "roundingRule": "whole",
+          "section": "Gravy",
+          "shoppingKey": "basil"
+        }
+      ]
+    },
+    {
+      "name": "Pasta",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "lb",
+          "name": "rigatoni",
+          "roundingRule": "quarter",
+          "section": "Pasta",
+          "shoppingKey": "rigatoni"
+        }
+      ]
+    },
+    {
+      "name": "To finish (optional)",
+      "ingredients": [
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "Pecorino Romano, for serving",
+          "roundingRule": "frac",
+          "section": "To finish (optional)",
+          "shoppingKey": "Pecorino Romano"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Pound the steak. Butterfly the flank steak (or ask the butcher to) and pound between plastic wrap to an even ¼ inch. Season both sides with the salt and pepper.",
+    "Fill. Mix the breadcrumbs, Pecorino, parsley, minced garlic and filling oil. With the grain running left to right, layer the prosciutto, then the provolone, then the breadcrumb mix, leaving a 1-inch border.",
+    "Roll and tie. Roll tightly from the short end so the grain runs along the roll, and tie with butcher's twine every 1½ inches. Tuck in the ends.",
+    "Brown. Heat the browning oil in a heavy, wide, lidded pot over medium-high. Brown the roll on all sides, about 10 minutes total. Remove it to a plate.",
+    "Start the gravy. Lower to medium. Cook the onion until soft, about 6 minutes, then the sliced garlic for 1 minute. Stir in the tomato paste and cook until brick-red, about 2 minutes. Add the wine and scrape up the brown bits; reduce by half.",
+    "Braise. Add the tomatoes, bay leaf, oregano, pepper flakes and basil. Return the braciole and its juices. Bring to a gentle simmer, cover with the lid slightly ajar, and cook on low for 2 to 2½ hours, turning every 30 minutes, until a fork slides in easily.",
+    "Rest and slice. Move the braciole to a board and rest 10 minutes. Snip off the twine and slice into 1-inch pinwheels. Taste the gravy for salt.",
+    "Serve. Cook the rigatoni 1 minute short of al dente, then toss in a skillet with a few ladles of gravy and a splash of pasta water. Serve the pinwheels over the pasta with more gravy and Pecorino."
+  ]
+}

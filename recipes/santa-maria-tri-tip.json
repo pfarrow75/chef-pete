@@ -1,0 +1,206 @@
+{
+  "id": "santa-maria-tri-tip",
+  "title": "Santa Maria tri-tip",
+  "heroColor": "#c2410c",
+  "accentColor": "#ffe066",
+  "tags": [
+    "beef",
+    "grill",
+    "backyard"
+  ],
+  "baseServings": 6,
+  "startServings": 6,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [
+    "Santa Maria salsa (optional)"
+  ],
+  "buyingHints": {},
+  "warnings": [
+    {
+      "minServings": 2,
+      "maxServings": 3,
+      "message": "Tri-tips usually come 2 to 3 lb. Buy the smallest whole one you can find, use the 4-person amounts and keep the leftovers for sandwiches."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Tri-tip",
+      "ingredients": [
+        {
+          "amount": 2.75,
+          "unit": "lb",
+          "name": "whole tri-tip, fat trimmed to ⅛ inch",
+          "roundingRule": "quarter",
+          "section": "Tri-tip",
+          "shoppingKey": "tri-tip"
+        }
+      ]
+    },
+    {
+      "name": "Rub",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "kosher salt",
+          "roundingRule": "frac",
+          "section": "Rub",
+          "shoppingKey": "kosher salt"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "coarse black pepper",
+          "roundingRule": "frac",
+          "section": "Rub",
+          "shoppingKey": "black pepper"
+        },
+        {
+          "amount": 2,
+          "unit": "tsp",
+          "name": "garlic powder",
+          "roundingRule": "frac",
+          "section": "Rub",
+          "shoppingKey": "garlic powder"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "dried parsley",
+          "roundingRule": "frac",
+          "section": "Rub",
+          "shoppingKey": "dried parsley"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "olive oil",
+          "roundingRule": "frac",
+          "section": "Rub",
+          "shoppingKey": "olive oil"
+        }
+      ]
+    },
+    {
+      "name": "Mop",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "red wine vinegar",
+          "roundingRule": "frac",
+          "section": "Mop",
+          "shoppingKey": "red wine vinegar"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "olive oil",
+          "roundingRule": "frac",
+          "section": "Mop",
+          "shoppingKey": "olive oil"
+        },
+        {
+          "amount": 2,
+          "unit": "clove",
+          "name": "garlic, grated",
+          "roundingRule": "whole",
+          "section": "Mop",
+          "shoppingKey": "garlic"
+        }
+      ]
+    },
+    {
+      "name": "Santa Maria salsa (optional)",
+      "ingredients": [
+        {
+          "amount": 3,
+          "unit": "",
+          "name": "Roma tomatoes, diced",
+          "roundingRule": "whole",
+          "section": "Santa Maria salsa (optional)",
+          "shoppingKey": "Roma tomatoes"
+        },
+        {
+          "amount": 1,
+          "unit": "stalk",
+          "name": "celery, finely diced",
+          "roundingRule": "whole",
+          "section": "Santa Maria salsa (optional)",
+          "shoppingKey": "celery"
+        },
+        {
+          "amount": 3,
+          "unit": "",
+          "name": "green onions, sliced",
+          "roundingRule": "whole",
+          "section": "Santa Maria salsa (optional)",
+          "shoppingKey": "green onions"
+        },
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "jalapeño, seeded and minced",
+          "roundingRule": "whole",
+          "section": "Santa Maria salsa (optional)",
+          "shoppingKey": "jalapeño"
+        },
+        {
+          "amount": 0.25,
+          "unit": "cup",
+          "name": "cilantro, chopped",
+          "roundingRule": "frac",
+          "section": "Santa Maria salsa (optional)",
+          "shoppingKey": "cilantro"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "red wine vinegar",
+          "roundingRule": "frac",
+          "section": "Santa Maria salsa (optional)",
+          "shoppingKey": "red wine vinegar"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "Worcestershire sauce",
+          "roundingRule": "frac",
+          "section": "Santa Maria salsa (optional)",
+          "shoppingKey": "Worcestershire sauce"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "dried oregano",
+          "roundingRule": "frac",
+          "section": "Santa Maria salsa (optional)",
+          "shoppingKey": "dried oregano"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "kosher salt",
+          "roundingRule": "frac",
+          "section": "Santa Maria salsa (optional)",
+          "shoppingKey": "kosher salt"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Rub. Mix the salt, pepper, garlic powder and parsley. Rub the tri-tip with the oil, then press the rub on all sides. Rest uncovered in the fridge at least 1 hour, or overnight for the best crust.",
+    "Set up two zones. Bank hot coals (or turn burners on high) on one side of the grill and leave the other side off. Aim for about 250 to 275°F on the cool side. Oven option: 250°F on a rack over a sheet pan.",
+    "Cook low. Place the tri-tip on the cool side, thick end toward the heat. Cook with the lid closed until the thickest part reads 115°F, about 45 to 60 minutes.",
+    "Mop. Whisk the vinegar, oil and garlic. Brush it over the meat a couple of times during the last 20 minutes.",
+    "Sear hot. Move it over the direct heat and sear 2 to 3 minutes per side, until deeply browned, to 125 to 130°F. Oven option: sear in a smoking-hot cast iron for 2 minutes per side.",
+    "Rest. Rest 10 minutes, loosely tented.",
+    "Find the grain. Tri-tip has two grains that meet near the bend. Cut the roast in two at that point, then slice each piece thin across its own grain.",
+    "Salsa. Stir all the salsa ingredients together and let them sit 15 minutes. Serve on the side."
+  ]
+}

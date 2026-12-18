@@ -1,0 +1,129 @@
+{
+  "id": "garlic-butter-steak",
+  "title": "Garlic butter–basted steak",
+  "heroColor": "#8f1d1d",
+  "accentColor": "#ffd43b",
+  "tags": [
+    "beef",
+    "grill",
+    "backyard"
+  ],
+  "baseServings": 2,
+  "startServings": 2,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [
+    "To finish (optional)"
+  ],
+  "buyingHints": {},
+  "warnings": [
+    {
+      "minServings": 3,
+      "maxServings": null,
+      "message": "A 12-inch cast iron fits 2 steaks. Cook in batches, rest finished steaks on a rack, and use fresh butter, garlic and herbs for each batch."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Steak",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "",
+          "name": "ribeye or NY strip steaks, 1½ inches thick (about 14 oz each)",
+          "roundingRule": "whole",
+          "section": "Steak",
+          "shoppingKey": "ribeye steaks"
+        },
+        {
+          "amount": 2,
+          "unit": "tsp",
+          "name": "kosher salt",
+          "roundingRule": "frac",
+          "section": "Steak",
+          "shoppingKey": "kosher salt"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "coarse black pepper",
+          "roundingRule": "frac",
+          "section": "Steak",
+          "shoppingKey": "black pepper"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "neutral high-heat oil, like avocado",
+          "roundingRule": "frac",
+          "section": "Steak",
+          "shoppingKey": "neutral oil"
+        }
+      ]
+    },
+    {
+      "name": "Baste",
+      "ingredients": [
+        {
+          "amount": 4,
+          "unit": "tbsp",
+          "name": "butter",
+          "roundingRule": "frac",
+          "section": "Baste",
+          "shoppingKey": "butter"
+        },
+        {
+          "amount": 4,
+          "unit": "clove",
+          "name": "garlic, smashed",
+          "roundingRule": "whole",
+          "section": "Baste",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 4,
+          "unit": "",
+          "name": "fresh thyme (sprigs)",
+          "roundingRule": "whole",
+          "section": "Baste",
+          "shoppingKey": "thyme"
+        },
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "fresh rosemary (sprigs)",
+          "roundingRule": "whole",
+          "section": "Baste",
+          "shoppingKey": "rosemary"
+        }
+      ]
+    },
+    {
+      "name": "To finish (optional)",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "flaky salt, like Maldon",
+          "roundingRule": "frac",
+          "section": "To finish (optional)",
+          "shoppingKey": "flaky salt"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Dry-brine. Salt the steaks on all sides and set them on a rack, uncovered, in the fridge for at least 1 hour and up to overnight. A dry surface is what gives you a real crust.",
+    "Temper. Take the steaks out 30 to 45 minutes before cooking. Pat completely dry and add the pepper.",
+    "Heat the pan. Heat a cast iron skillet over high for about 5 minutes, until it just starts to smoke. Add the oil and swirl.",
+    "Sear. Lay the steaks away from you. Sear and flip every minute for even cooking and a deep crust, about 6 to 8 minutes total. Hold each steak on its side to render the fat cap for 30 seconds.",
+    "Baste. When the center reads about 115°F, turn the heat to medium. Add the butter, garlic, thyme and rosemary. Tilt the pan and spoon the foaming butter over the steaks continuously for 1 to 2 minutes.",
+    "Pull at temperature. Pull at 125°F for medium-rare or 130°F for medium. It keeps rising about 5 degrees while it rests.",
+    "Rest. Rest on a rack for 8 to 10 minutes. Spoon the garlic butter over the top.",
+    "Slice and serve. Slice against the grain into ½-inch strips. Finish with flaky salt and a little of the pan butter."
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "jambalaya",
+  "title": "Chicken and andouille jambalaya",
+  "heroColor": "#b8430f",
+  "accentColor": "#ffe066",
+  "tags": [
+    "chicken",
+    "cajun",
+    "meal-prep"
+  ],
+  "baseServings": 4,
+  "startServings": 4,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [
+    "Optional heat"
+  ],
+  "buyingHints": {},
+  "warnings": [
+    {
+      "minServings": 6,
+      "maxServings": null,
+      "message": "At 6 people, use a 6-quart or larger Dutch oven and brown the meat in batches."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Jambalaya",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "olive oil",
+          "roundingRule": "frac",
+          "section": "Jambalaya",
+          "shoppingKey": "olive oil"
+        },
+        {
+          "amount": 13,
+          "unit": "oz",
+          "name": "andouille sausage, sliced into ¼-inch rounds (kielbasa or smoked chicken sausage also work)",
+          "roundingRule": "whole",
+          "section": "Jambalaya",
+          "shoppingKey": "andouille sausage"
+        },
+        {
+          "amount": 1.25,
+          "unit": "lb",
+          "name": "boneless skinless chicken thighs, 1-inch pieces",
+          "roundingRule": "quarter",
+          "section": "Jambalaya",
+          "shoppingKey": "chicken thighs"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "Cajun seasoning, divided",
+          "roundingRule": "frac",
+          "section": "Jambalaya",
+          "shoppingKey": "Cajun seasoning"
+        },
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "medium yellow onion, diced",
+          "roundingRule": "half",
+          "section": "Jambalaya",
+          "shoppingKey": "yellow onion"
+        },
+        {
+          "amount": 3,
+          "unit": "stalk",
+          "name": "celery, diced",
+          "roundingRule": "whole",
+          "section": "Jambalaya",
+          "shoppingKey": "celery"
+        },
+        {
+          "amount": 2,
+          "unit": "",
+          "name": "medium carrots, finely diced",
+          "roundingRule": "whole",
+          "section": "Jambalaya",
+          "shoppingKey": "carrots"
+        },
+        {
+          "amount": 4,
+          "unit": "clove",
+          "name": "garlic, minced",
+          "roundingRule": "whole",
+          "section": "Jambalaya",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "tomato paste",
+          "roundingRule": "frac",
+          "section": "Jambalaya",
+          "shoppingKey": "tomato paste"
+        },
+        {
+          "amount": 1,
+          "unit": "can (14.5 oz)",
+          "name": "diced tomatoes, with juice",
+          "roundingRule": "half",
+          "section": "Jambalaya",
+          "shoppingKey": "diced tomatoes"
+        },
+        {
+          "amount": 2.5,
+          "unit": "cup",
+          "name": "chicken broth",
+          "roundingRule": "frac",
+          "section": "Jambalaya",
+          "shoppingKey": "chicken broth"
+        },
+        {
+          "amount": 1.25,
+          "unit": "cup",
+          "name": "long-grain white rice (jasmine works; use ¼ cup less broth per 4 people)",
+          "roundingRule": "frac",
+          "section": "Jambalaya",
+          "shoppingKey": "long-grain white rice"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "dried thyme",
+          "roundingRule": "frac",
+          "section": "Jambalaya",
+          "shoppingKey": "dried thyme"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "salt, to taste",
+          "roundingRule": "frac",
+          "section": "Jambalaya",
+          "shoppingKey": "salt"
+        },
+        {
+          "amount": 4,
+          "unit": "",
+          "name": "green onions, sliced",
+          "roundingRule": "whole",
+          "section": "Jambalaya",
+          "shoppingKey": "green onions"
+        }
+      ]
+    },
+    {
+      "name": "Optional heat",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "smoked paprika",
+          "roundingRule": "frac",
+          "section": "Optional heat",
+          "shoppingKey": "smoked paprika"
+        },
+        {
+          "amount": 0.25,
+          "unit": "tsp",
+          "name": "cayenne",
+          "roundingRule": "frac",
+          "section": "Optional heat",
+          "shoppingKey": "cayenne"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Brown the sausage. Heat the oil in a Dutch oven over medium-high. Brown the sausage, about 5 minutes, then set aside.",
+    "Sear the chicken. Toss the chicken with half the Cajun seasoning (<span data-s=\"1|tbsp|frac\"></span>). Sear until browned outside, about 6 minutes, then set aside.",
+    "Soften the veggies. Cook the onion, celery and carrot in the drippings until soft, about 7 minutes, scraping up the browned bits.",
+    "Bloom the flavor. Stir in the garlic, tomato paste, thyme and the rest of the seasoning (plus paprika and cayenne if using). Cook 1 minute.",
+    "Add the liquid. Add the tomatoes, broth and salt, scrape the bottom, return the meat and bring to a boil.",
+    "Simmer the rice. Stir in the rice and make sure it’s under the liquid. Cover, turn to low, and simmer 20 to 25 minutes without lifting the lid.",
+    "Check it. At 20 minutes: firm and dry means add a splash of broth and cover 5 more; soupy means simmer uncovered a few minutes.",
+    "Rest. Rest covered off the heat 10 minutes, fluff, and stir in the green onions."
+  ]
+}

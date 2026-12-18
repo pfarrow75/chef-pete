@@ -1,0 +1,218 @@
+{
+  "id": "carnitas",
+  "title": "Quick skillet carnitas",
+  "heroColor": "#d9480f",
+  "accentColor": "#a9e34b",
+  "tags": [
+    "pork",
+    "mexican",
+    "meal-prep"
+  ],
+  "baseServings": 3,
+  "startServings": 3,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [],
+  "buyingHints": {},
+  "warnings": [
+    {
+      "minServings": 7,
+      "maxServings": null,
+      "message": "Above 6 portions, use two skillets or work in batches so the pork crisps instead of steaming. Cook times stay the same."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Carnitas",
+      "ingredients": [
+        {
+          "amount": 1.25,
+          "unit": "lb",
+          "name": "boneless pork shoulder, cut into 1-inch cubes",
+          "roundingRule": "quarter",
+          "section": "Carnitas",
+          "shoppingKey": "boneless pork shoulder"
+        },
+        {
+          "amount": 1.25,
+          "unit": "tsp",
+          "name": "kosher salt",
+          "roundingRule": "frac",
+          "section": "Carnitas",
+          "shoppingKey": "kosher salt"
+        },
+        {
+          "amount": 1.25,
+          "unit": "tsp",
+          "name": "ground cumin",
+          "roundingRule": "frac",
+          "section": "Carnitas",
+          "shoppingKey": "ground cumin"
+        },
+        {
+          "amount": 1.25,
+          "unit": "tsp",
+          "name": "dried oregano",
+          "roundingRule": "frac",
+          "section": "Carnitas",
+          "shoppingKey": "dried oregano"
+        },
+        {
+          "amount": 0.25,
+          "unit": "tsp",
+          "name": "black pepper",
+          "roundingRule": "frac",
+          "section": "Carnitas",
+          "shoppingKey": "black pepper"
+        },
+        {
+          "amount": 4,
+          "unit": "clove",
+          "name": "garlic, smashed",
+          "roundingRule": "whole",
+          "section": "Carnitas",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "orange, juiced",
+          "roundingRule": "half",
+          "section": "Carnitas",
+          "shoppingKey": "orange"
+        },
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "lime, juiced",
+          "roundingRule": "half",
+          "section": "Carnitas",
+          "shoppingKey": "lime"
+        },
+        {
+          "amount": 0,
+          "unit": "Water to barely cover",
+          "name": "",
+          "roundingRule": "fixed",
+          "section": "Carnitas",
+          "shoppingKey": null
+        }
+      ]
+    },
+    {
+      "name": "Quick-pickled red onions",
+      "ingredients": [
+        {
+          "amount": 0.5,
+          "unit": "",
+          "name": "red onion, thinly sliced",
+          "roundingRule": "half",
+          "section": "Quick-pickled red onions",
+          "shoppingKey": "red onion"
+        },
+        {
+          "amount": 0.33,
+          "unit": "cup",
+          "name": "red wine or apple cider vinegar",
+          "roundingRule": "frac",
+          "section": "Quick-pickled red onions",
+          "shoppingKey": "red wine or apple cider vinegar"
+        },
+        {
+          "amount": 0.33,
+          "unit": "cup",
+          "name": "hot water",
+          "roundingRule": "frac",
+          "section": "Quick-pickled red onions",
+          "shoppingKey": "hot water"
+        },
+        {
+          "amount": 2,
+          "unit": "tsp",
+          "name": "sugar",
+          "roundingRule": "frac",
+          "section": "Quick-pickled red onions",
+          "shoppingKey": "sugar"
+        },
+        {
+          "amount": 0.75,
+          "unit": "tsp",
+          "name": "salt",
+          "roundingRule": "frac",
+          "section": "Quick-pickled red onions",
+          "shoppingKey": "salt"
+        }
+      ]
+    },
+    {
+      "name": "Cilantro-lime rice and beans",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "long-grain white rice",
+          "roundingRule": "frac",
+          "section": "Cilantro-lime rice and beans",
+          "shoppingKey": "long-grain white rice"
+        },
+        {
+          "amount": 0.5,
+          "unit": "bunch",
+          "name": "cilantro, chopped (divided)",
+          "roundingRule": "half",
+          "section": "Cilantro-lime rice and beans",
+          "shoppingKey": "cilantro"
+        },
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "lime, juiced, plus wedges to serve",
+          "roundingRule": "half",
+          "section": "Cilantro-lime rice and beans",
+          "shoppingKey": "lime"
+        },
+        {
+          "amount": 1,
+          "unit": "can (15 oz)",
+          "name": "black beans, drained and rinsed",
+          "roundingRule": "half",
+          "section": "Cilantro-lime rice and beans",
+          "shoppingKey": "black beans"
+        },
+        {
+          "amount": 0,
+          "unit": "Pinch",
+          "name": "of cumin and salt for the beans",
+          "roundingRule": "fixed",
+          "section": "Cilantro-lime rice and beans",
+          "shoppingKey": null
+        }
+      ]
+    },
+    {
+      "name": "To serve",
+      "ingredients": [
+        {
+          "amount": 0,
+          "unit": "Optional",
+          "name": "jarred tomatillo salsa verde",
+          "roundingRule": "fixed",
+          "section": "To serve",
+          "shoppingKey": null
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Pickle the onions first. Stir the vinegar, hot water, sugar and salt until dissolved and pour it over the onion. They are ready in about 30 minutes.",
+    "Season the pork. Toss the cubes with the salt, cumin, oregano and pepper.",
+    "Simmer. Put the pork, garlic, orange juice and lime juice in a large skillet and add water to barely cover. Bring to a boil, then simmer uncovered about 30 minutes, until the liquid is almost gone.",
+    "Make the rice and beans. While the pork simmers, cook the rice and fluff it with the lime juice, half the cilantro and a pinch of salt. Warm the beans with a pinch of cumin and salt.",
+    "Crisp. Once the liquid cooks off, the pork fries in its own fat. Turn the cubes now and then until browned and crispy on several sides, 8 to 10 minutes.",
+    "Finish. Smash the cubes lightly with a spatula into rough shreds. Add a squeeze of lime and the rest of the cilantro."
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "id": "shoyu-ramen-chashu",
+  "title": "Shoyu ramen with homemade chashu",
+  "heroColor": "#343a40",
+  "accentColor": "#ff922b",
+  "tags": [
+    "pork",
+    "japanese",
+    "wildcard",
+    "make-ahead"
+  ],
+  "baseServings": 4,
+  "startServings": 2,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [
+    "Extra toppings (optional)"
+  ],
+  "buyingHints": {},
+  "warnings": [
+    {
+      "minServings": 6,
+      "maxServings": null,
+      "message": "At 6 people, use a large stockpot for the broth and cook the noodles in 2 batches so they don't go soft."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Chashu",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "lb",
+          "name": "skinless pork belly, one slab",
+          "roundingRule": "quarter",
+          "section": "Chashu",
+          "shoppingKey": "pork belly"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "soy sauce",
+          "roundingRule": "frac",
+          "section": "Chashu",
+          "shoppingKey": "soy sauce"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "mirin",
+          "roundingRule": "frac",
+          "section": "Chashu",
+          "shoppingKey": "mirin"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "sake",
+          "roundingRule": "frac",
+          "section": "Chashu",
+          "shoppingKey": "sake"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "sugar",
+          "roundingRule": "frac",
+          "section": "Chashu",
+          "shoppingKey": "sugar"
+        },
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "water",
+          "roundingRule": "frac",
+          "section": "Chashu",
+          "shoppingKey": null
+        },
+        {
+          "amount": 2,
+          "unit": "inch",
+          "name": "fresh ginger, sliced",
+          "roundingRule": "whole",
+          "section": "Chashu",
+          "shoppingKey": "ginger"
+        },
+        {
+          "amount": 4,
+          "unit": "clove",
+          "name": "garlic, smashed",
+          "roundingRule": "whole",
+          "section": "Chashu",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 2,
+          "unit": "",
+          "name": "green onions, cut in thirds",
+          "roundingRule": "whole",
+          "section": "Chashu",
+          "shoppingKey": "green onions"
+        }
+      ]
+    },
+    {
+      "name": "Marinated eggs",
+      "ingredients": [
+        {
+          "amount": 4,
+          "unit": "",
+          "name": "large eggs",
+          "roundingRule": "whole",
+          "section": "Marinated eggs",
+          "shoppingKey": "eggs"
+        },
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "chashu braising liquid, strained (from above)",
+          "roundingRule": "ref",
+          "section": "Marinated eggs",
+          "shoppingKey": null
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "water",
+          "roundingRule": "frac",
+          "section": "Marinated eggs",
+          "shoppingKey": null
+        }
+      ]
+    },
+    {
+      "name": "Broth",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "lb",
+          "name": "chicken wings",
+          "roundingRule": "quarter",
+          "section": "Broth",
+          "shoppingKey": "chicken wings"
+        },
+        {
+          "amount": 10,
+          "unit": "cup",
+          "name": "low-sodium chicken stock",
+          "roundingRule": "frac",
+          "section": "Broth",
+          "shoppingKey": "chicken stock"
+        },
+        {
+          "amount": 6,
+          "unit": "",
+          "name": "dried shiitake mushrooms",
+          "roundingRule": "whole",
+          "section": "Broth",
+          "shoppingKey": "dried shiitake"
+        },
+        {
+          "amount": 1,
+          "unit": "1 piece",
+          "name": "kombu, about 4 inches",
+          "roundingRule": "fixed",
+          "section": "Broth",
+          "shoppingKey": "kombu"
+        },
+        {
+          "amount": 1,
+          "unit": "inch",
+          "name": "fresh ginger, sliced",
+          "roundingRule": "whole",
+          "section": "Broth",
+          "shoppingKey": "ginger"
+        },
+        {
+          "amount": 4,
+          "unit": "clove",
+          "name": "garlic, smashed",
+          "roundingRule": "whole",
+          "section": "Broth",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 4,
+          "unit": "",
+          "name": "green onion whites",
+          "roundingRule": "whole",
+          "section": "Broth",
+          "shoppingKey": "green onions"
+        }
+      ]
+    },
+    {
+      "name": "Tare",
+      "ingredients": [
+        {
+          "amount": 0.33,
+          "unit": "cup",
+          "name": "soy sauce",
+          "roundingRule": "frac",
+          "section": "Tare",
+          "shoppingKey": "soy sauce"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "mirin",
+          "roundingRule": "frac",
+          "section": "Tare",
+          "shoppingKey": "mirin"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "sake",
+          "roundingRule": "frac",
+          "section": "Tare",
+          "shoppingKey": "sake"
+        },
+        {
+          "amount": 0.25,
+          "unit": "cup",
+          "name": "chashu braising liquid (from above)",
+          "roundingRule": "ref",
+          "section": "Tare",
+          "shoppingKey": null
+        }
+      ]
+    },
+    {
+      "name": "Scallion oil",
+      "ingredients": [
+        {
+          "amount": 0.25,
+          "unit": "cup",
+          "name": "neutral oil",
+          "roundingRule": "frac",
+          "section": "Scallion oil",
+          "shoppingKey": "neutral oil"
+        },
+        {
+          "amount": 4,
+          "unit": "",
+          "name": "green onions, thinly sliced (greens)",
+          "roundingRule": "whole",
+          "section": "Scallion oil",
+          "shoppingKey": "green onions"
+        },
+        {
+          "amount": 2,
+          "unit": "clove",
+          "name": "garlic, thinly sliced",
+          "roundingRule": "whole",
+          "section": "Scallion oil",
+          "shoppingKey": "garlic"
+        }
+      ]
+    },
+    {
+      "name": "Bowls",
+      "ingredients": [
+        {
+          "amount": 4,
+          "unit": "",
+          "name": "fresh ramen noodles (5 oz portions)",
+          "roundingRule": "whole",
+          "section": "Bowls",
+          "shoppingKey": "fresh ramen noodles"
+        },
+        {
+          "amount": 4,
+          "unit": "",
+          "name": "green onions, thinly sliced, for topping",
+          "roundingRule": "whole",
+          "section": "Bowls",
+          "shoppingKey": "green onions"
+        }
+      ]
+    },
+    {
+      "name": "Extra toppings (optional)",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "",
+          "name": "nori (sheets), halved",
+          "roundingRule": "whole",
+          "section": "Extra toppings (optional)",
+          "shoppingKey": "nori"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "menma (seasoned bamboo shoots)",
+          "roundingRule": "frac",
+          "section": "Extra toppings (optional)",
+          "shoppingKey": "menma"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "toasted sesame seeds",
+          "roundingRule": "frac",
+          "section": "Extra toppings (optional)",
+          "shoppingKey": "sesame seeds"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Roll the chashu (day 1). Roll the pork belly up tightly along its long side, fat on the outside, and tie it with butcher's twine every inch.",
+    "Sear and braise. In a heavy lidded pot, brown the roll on all sides over medium-high, about 10 minutes. Add the soy, mirin, sake, sugar, water, ginger, garlic and green onions. Cover and simmer very low for 2½ to 3 hours, turning every 30 minutes, until a skewer slides in with no resistance.",
+    "Chill it. Cool the pork in its liquid, then refrigerate overnight. Cold chashu slices cleanly. Strain and save the liquid.",
+    "Marinate the eggs (day 1). Boil the eggs for exactly 6½ minutes, then plunge into ice water for 5 minutes and peel. Cover with <span data-s=\"1|cup|frac\"></span> strained chashu liquid mixed with <span data-s=\"0.5|cup|frac\"></span> water. Refrigerate 8 to 24 hours.",
+    "Roast the wings (day 2). Roast the wings at 425°F for 30 minutes, until deep golden. This is where the broth's depth comes from.",
+    "Simmer the broth. Put the wings, stock, shiitake, ginger, garlic and green onion whites in a large pot. Simmer gently, never boiling, for 1½ to 2 hours. Add the kombu for the last 15 minutes. Strain, pressing on the solids. Season lightly with salt.",
+    "Make the tare and oil. Simmer the tare ingredients for 1 minute. For the scallion oil, heat the oil with the green onion greens and garlic over medium until the garlic is pale gold, then strain.",
+    "Prep the bowls. Fill the bowls with boiling water to warm them. Slice the chashu ½ inch thick and sear the slices in a hot pan until caramelized on the edges. Halve the eggs.",
+    "Cook the noodles. Boil the noodles in a large pot of unsalted water per the package, usually 1 to 2 minutes. Drain hard.",
+    "Assemble. Empty the bowls. Add about 2 tablespoons tare and 1 teaspoon scallion oil to each, then 1½ cups very hot broth. Add the noodles and fold them once. Top with chashu, an egg, green onions and any extras. Serve right away."
+  ]
+}

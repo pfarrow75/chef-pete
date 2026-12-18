@@ -1,0 +1,153 @@
+{
+  "id": "parmesan-risotto",
+  "title": "Parmesan risotto",
+  "heroColor": "#b35c00",
+  "accentColor": "#fff3bf",
+  "tags": [
+    "vegetarian",
+    "italian",
+    "date-night"
+  ],
+  "baseServings": 4,
+  "startServings": 2,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [
+    "To finish (optional)"
+  ],
+  "buyingHints": {},
+  "warnings": [
+    {
+      "minServings": 6,
+      "maxServings": null,
+      "message": "At 6 people, use your widest pan so the rice cooks in a shallow layer, and allow a few extra minutes."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Base",
+      "ingredients": [
+        {
+          "amount": 6,
+          "unit": "cup",
+          "name": "low-sodium chicken stock",
+          "roundingRule": "frac",
+          "section": "Base",
+          "shoppingKey": "chicken stock"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "olive oil",
+          "roundingRule": "frac",
+          "section": "Base",
+          "shoppingKey": "olive oil"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "butter, for the base",
+          "roundingRule": "frac",
+          "section": "Base",
+          "shoppingKey": "butter"
+        },
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "large shallot, finely minced",
+          "roundingRule": "whole",
+          "section": "Base",
+          "shoppingKey": "shallot"
+        },
+        {
+          "amount": 2,
+          "unit": "clove",
+          "name": "garlic, minced",
+          "roundingRule": "whole",
+          "section": "Base",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 1.5,
+          "unit": "cup",
+          "name": "Arborio or Carnaroli rice",
+          "roundingRule": "frac",
+          "section": "Base",
+          "shoppingKey": "Arborio rice"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "dry white wine",
+          "roundingRule": "frac",
+          "section": "Base",
+          "shoppingKey": "dry white wine"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "kosher salt, to taste",
+          "roundingRule": "frac",
+          "section": "Base",
+          "shoppingKey": "kosher salt"
+        }
+      ]
+    },
+    {
+      "name": "Finish",
+      "ingredients": [
+        {
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "cold butter, cubed",
+          "roundingRule": "frac",
+          "section": "Finish",
+          "shoppingKey": "butter"
+        },
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "Parmigiano-Reggiano, finely grated",
+          "roundingRule": "frac",
+          "section": "Finish",
+          "shoppingKey": "Parmigiano-Reggiano"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "black pepper",
+          "roundingRule": "frac",
+          "section": "Finish",
+          "shoppingKey": "black pepper"
+        }
+      ]
+    },
+    {
+      "name": "To finish (optional)",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "lemon, zested",
+          "roundingRule": "whole",
+          "section": "To finish (optional)",
+          "shoppingKey": "lemon"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Warm the stock. Bring the stock to a bare simmer in a saucepan and keep it there on low. Cold stock stalls the rice and makes it gluey.",
+    "Sweat the shallot. In a wide, heavy pan over medium heat, melt the oil and base butter. Cook the shallot with a pinch of salt until soft and clear, about 3 minutes, then add the garlic for 30 seconds.",
+    "Toast the rice. Add the rice and stir for 2 to 3 minutes, until the edges turn translucent and it smells nutty. This helps every grain hold its shape.",
+    "Deglaze. Pour in the wine and stir until it's almost fully absorbed, about 1 minute.",
+    "Ladle and stir. Add a ladle of hot stock, stir until mostly absorbed, then add the next. Keep it at a lively simmer and stir often. Season lightly halfway through.",
+    "Check for al dente. Start tasting at about 16 minutes. It's ready when the grain is tender with a tiny bite in the center, usually 18 to 20 minutes. You may not use all the stock.",
+    "Mantecatura. Take the pan off the heat. Add one last splash of stock, then beat in the cold butter and Parmigiano vigorously for about 1 minute until creamy. Add pepper and lemon zest if using.",
+    "Rest and serve. Cover and rest 1 minute. It should flow slowly when you tilt the plate. If it's stiff, loosen it with a little hot stock. Serve right away."
+  ]
+}

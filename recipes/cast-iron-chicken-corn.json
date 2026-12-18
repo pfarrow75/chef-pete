@@ -1,0 +1,190 @@
+{
+  "id": "cast-iron-chicken-corn",
+  "title": "Cast-iron chicken and charred corn",
+  "heroColor": "#23211f",
+  "accentColor": "#f5c518",
+  "tags": [
+    "chicken",
+    "under-45-minutes"
+  ],
+  "baseServings": 4,
+  "startServings": 4,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [],
+  "buyingHints": {},
+  "warnings": [
+    {
+      "minServings": 5,
+      "maxServings": null,
+      "message": "A 12-inch skillet fits about 4 thighs. For more, use two skillets or sear in batches, then roast everything together on a sheet pan. Cook times stay the same."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Chicken",
+      "ingredients": [
+        {
+          "amount": 4,
+          "unit": "",
+          "name": "bone-in, skin-on chicken thighs",
+          "roundingRule": "whole",
+          "section": "Chicken",
+          "shoppingKey": "bone-in"
+        },
+        {
+          "amount": 1.5,
+          "unit": "tsp",
+          "name": "smoked paprika",
+          "roundingRule": "frac",
+          "section": "Chicken",
+          "shoppingKey": "smoked paprika"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "garlic powder",
+          "roundingRule": "frac",
+          "section": "Chicken",
+          "shoppingKey": "garlic powder"
+        },
+        {
+          "amount": 1.5,
+          "unit": "tsp",
+          "name": "kosher salt",
+          "roundingRule": "frac",
+          "section": "Chicken",
+          "shoppingKey": "kosher salt"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "black pepper",
+          "roundingRule": "frac",
+          "section": "Chicken",
+          "shoppingKey": "black pepper"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "neutral oil",
+          "roundingRule": "frac",
+          "section": "Chicken",
+          "shoppingKey": "neutral oil"
+        }
+      ]
+    },
+    {
+      "name": "Corn and beans",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "cup",
+          "name": "frozen corn, thawed and patted very dry",
+          "roundingRule": "frac",
+          "section": "Corn and beans",
+          "shoppingKey": "frozen corn"
+        },
+        {
+          "amount": 2,
+          "unit": "clove",
+          "name": "garlic, minced",
+          "roundingRule": "whole",
+          "section": "Corn and beans",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 1,
+          "unit": "can (15 oz)",
+          "name": "cannellini beans, drained and rinsed",
+          "roundingRule": "half",
+          "section": "Corn and beans",
+          "shoppingKey": "cannellini beans"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "chicken broth",
+          "roundingRule": "frac",
+          "section": "Corn and beans",
+          "shoppingKey": "chicken broth"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "butter",
+          "roundingRule": "frac",
+          "section": "Corn and beans",
+          "shoppingKey": "butter"
+        }
+      ]
+    },
+    {
+      "name": "Green herb sauce",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "packed fresh parsley, finely chopped",
+          "roundingRule": "frac",
+          "section": "Green herb sauce",
+          "shoppingKey": "packed fresh parsley"
+        },
+        {
+          "amount": 1,
+          "unit": "clove",
+          "name": "garlic, grated",
+          "roundingRule": "whole",
+          "section": "Green herb sauce",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "lemon, zested and juiced",
+          "roundingRule": "half",
+          "section": "Green herb sauce",
+          "shoppingKey": "lemon"
+        },
+        {
+          "amount": 0.33,
+          "unit": "cup",
+          "name": "olive oil",
+          "roundingRule": "frac",
+          "section": "Green herb sauce",
+          "shoppingKey": "olive oil"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "capers, chopped (optional)",
+          "roundingRule": "frac",
+          "section": "Green herb sauce",
+          "shoppingKey": "capers"
+        },
+        {
+          "amount": 0,
+          "unit": "Pinch",
+          "name": "of red pepper flakes and salt",
+          "roundingRule": "fixed",
+          "section": "Green herb sauce",
+          "shoppingKey": null
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Prep and season. Heat the oven to 425°F (220°C). Pat the chicken very dry, mix the paprika, garlic powder, salt and pepper, and rub it all over.",
+    "Sear skin-side down. Heat the oil in the cast-iron skillet over medium heat. Lay the thighs skin-side down and leave them alone until the skin is deep golden and crackling, 12 to 15 minutes.",
+    "Roast. Flip skin-side up and move the skillet to the oven. Roast until the thickest part reaches 175°F (80°C), 15 to 20 minutes.",
+    "Make the green sauce. While the chicken roasts, stir together the parsley, grated garlic, lemon zest and juice, olive oil, capers, red pepper flakes and a pinch of salt.",
+    "Rest the chicken. Move the chicken to a plate, skin-side up. Use a mitt on the handle because it is very hot. Pour off all but about 1 tablespoon of fat.",
+    "Char the corn. Over medium-high heat, spread the corn in an even layer and let it sit 2 minutes before stirring. Repeat until charred and popping, 5 to 6 minutes total.",
+    "Build the beans. Stir in the minced garlic for 30 seconds, then add the beans, broth and butter. Simmer, scraping up the browned bits, until glossy, 3 to 4 minutes. Season with salt.",
+    "Serve. Set the chicken on top, skin-side up so it stays crisp. Spoon the green sauce over everything and serve from the skillet."
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "chicken-piccata",
+  "title": "Chicken piccata",
+  "heroColor": "#1864ab",
+  "accentColor": "#ffd43b",
+  "tags": [
+    "chicken",
+    "italian",
+    "under-45-minutes"
+  ],
+  "baseServings": 4,
+  "startServings": 2,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [
+    "To finish (optional)"
+  ],
+  "buyingHints": {
+    "lemon juice": {
+      "unit": "tbsp",
+      "perUnit": 3,
+      "itemName": "lemon"
+    }
+  },
+  "warnings": [
+    {
+      "minServings": 6,
+      "maxServings": null,
+      "message": "At 6 people, sear the cutlets in 3 batches and use your largest skillet for the sauce."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Chicken",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "lb",
+          "name": "boneless skinless chicken breasts (about 3)",
+          "roundingRule": "quarter",
+          "section": "Chicken",
+          "shoppingKey": "chicken breasts"
+        },
+        {
+          "amount": 1.5,
+          "unit": "tsp",
+          "name": "kosher salt",
+          "roundingRule": "frac",
+          "section": "Chicken",
+          "shoppingKey": "kosher salt"
+        },
+        {
+          "amount": 0.75,
+          "unit": "tsp",
+          "name": "black pepper",
+          "roundingRule": "frac",
+          "section": "Chicken",
+          "shoppingKey": "black pepper"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "all-purpose flour, for dredging",
+          "roundingRule": "frac",
+          "section": "Chicken",
+          "shoppingKey": "flour"
+        },
+        {
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "olive oil",
+          "roundingRule": "frac",
+          "section": "Chicken",
+          "shoppingKey": "olive oil"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "butter, for searing",
+          "roundingRule": "frac",
+          "section": "Chicken",
+          "shoppingKey": "butter"
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "shallot, finely minced",
+          "roundingRule": "whole",
+          "section": "Sauce",
+          "shoppingKey": "shallot"
+        },
+        {
+          "amount": 2,
+          "unit": "clove",
+          "name": "garlic, minced",
+          "roundingRule": "whole",
+          "section": "Sauce",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "dry white wine, like Pinot Grigio",
+          "roundingRule": "frac",
+          "section": "Sauce",
+          "shoppingKey": "dry white wine"
+        },
+        {
+          "amount": 0.75,
+          "unit": "cup",
+          "name": "low-sodium chicken stock",
+          "roundingRule": "frac",
+          "section": "Sauce",
+          "shoppingKey": "chicken stock"
+        },
+        {
+          "amount": 0.25,
+          "unit": "cup",
+          "name": "fresh lemon juice",
+          "roundingRule": "frac",
+          "section": "Sauce",
+          "shoppingKey": "lemon juice"
+        },
+        {
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "capers, drained and rinsed",
+          "roundingRule": "frac",
+          "section": "Sauce",
+          "shoppingKey": "capers"
+        },
+        {
+          "amount": 4,
+          "unit": "tbsp",
+          "name": "cold butter, cubed",
+          "roundingRule": "frac",
+          "section": "Sauce",
+          "shoppingKey": "butter"
+        },
+        {
+          "amount": 3,
+          "unit": "tbsp",
+          "name": "fresh parsley, chopped",
+          "roundingRule": "frac",
+          "section": "Sauce",
+          "shoppingKey": "parsley"
+        }
+      ]
+    },
+    {
+      "name": "To finish (optional)",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "lemon, thinly sliced",
+          "roundingRule": "whole",
+          "section": "To finish (optional)",
+          "shoppingKey": "lemon"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Butterfly and pound. Slice each breast in half horizontally into two thin cutlets. Pound between plastic wrap to an even ¼ inch. Even thickness is the whole game: it cooks in minutes and stays juicy.",
+    "Season and dredge. Pat dry, season both sides with the salt and pepper, then dredge in flour and shake off every bit of excess. Too much flour turns gummy in the sauce.",
+    "Sear the cutlets. Heat the oil and the searing butter in a large skillet over medium-high until the butter foams. Sear in batches without crowding, 2 to 3 minutes per side, until golden. Move to a plate.",
+    "Build the sauce. Lower the heat to medium. Cook the shallot 1 minute, add the garlic for 30 seconds, then pour in the wine and scrape up the brown bits. Reduce by half, about 2 minutes.",
+    "Reduce. Add the stock, lemon juice and capers. Simmer until reduced by about a third, 4 to 5 minutes.",
+    "Mount the butter. Turn the heat to low. Swirl in the cold butter a few cubes at a time until the sauce turns glossy and slightly thick. Don't let it boil, or it will split.",
+    "Finish. Return the chicken and its juices to the pan, spoon sauce over and warm through for 1 minute. Add the parsley and lemon slices. Taste and adjust with salt or a squeeze of lemon."
+  ]
+}

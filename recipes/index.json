@@ -1,0 +1,157 @@
+[
+  {
+    "id": "duck-breast-cherry",
+    "title": "Seared duck breast with cherry pan sauce",
+    "tags": [
+      "duck",
+      "bonus",
+      "date-night"
+    ],
+    "heroColor": "#7b1e4a",
+    "baseServings": 2
+  },
+  {
+    "id": "jambalaya",
+    "title": "Chicken and andouille jambalaya",
+    "tags": [
+      "chicken",
+      "cajun",
+      "meal-prep"
+    ],
+    "heroColor": "#b8430f",
+    "baseServings": 4
+  },
+  {
+    "id": "kasespatzle",
+    "title": "Käsespätzle",
+    "tags": [
+      "vegetarian",
+      "german",
+      "comfort"
+    ],
+    "heroColor": "#1f4d36",
+    "baseServings": 4
+  },
+  {
+    "id": "shoyu-ramen-chashu",
+    "title": "Shoyu ramen with homemade chashu",
+    "tags": [
+      "pork",
+      "japanese",
+      "wildcard",
+      "make-ahead"
+    ],
+    "heroColor": "#343a40",
+    "baseServings": 4
+  },
+  {
+    "id": "garlic-lime-steak",
+    "title": "Garlic-lime chuck steak with charred broccoli",
+    "tags": [
+      "beef",
+      "meal-prep",
+      "under-45-minutes"
+    ],
+    "heroColor": "#1f6b3a",
+    "baseServings": 3
+  },
+  {
+    "id": "carnitas",
+    "title": "Quick skillet carnitas",
+    "tags": [
+      "pork",
+      "mexican",
+      "meal-prep"
+    ],
+    "heroColor": "#d9480f",
+    "baseServings": 3
+  },
+  {
+    "id": "braciole-sunday-gravy",
+    "title": "Braciole in Sunday gravy",
+    "tags": [
+      "beef",
+      "italian",
+      "wildcard"
+    ],
+    "heroColor": "#a61e1e",
+    "baseServings": 4
+  },
+  {
+    "id": "santa-maria-tri-tip",
+    "title": "Santa Maria tri-tip",
+    "tags": [
+      "beef",
+      "grill",
+      "backyard"
+    ],
+    "heroColor": "#c2410c",
+    "baseServings": 6
+  },
+  {
+    "id": "garlic-butter-steak",
+    "title": "Garlic butter–basted steak",
+    "tags": [
+      "beef",
+      "grill",
+      "backyard"
+    ],
+    "heroColor": "#8f1d1d",
+    "baseServings": 2
+  },
+  {
+    "id": "parmesan-risotto",
+    "title": "Parmesan risotto",
+    "tags": [
+      "vegetarian",
+      "italian",
+      "date-night"
+    ],
+    "heroColor": "#b35c00",
+    "baseServings": 4
+  },
+  {
+    "id": "chicken-piccata",
+    "title": "Chicken piccata",
+    "tags": [
+      "chicken",
+      "italian",
+      "under-45-minutes"
+    ],
+    "heroColor": "#1864ab",
+    "baseServings": 4
+  },
+  {
+    "id": "swedish-meatballs",
+    "title": "Swedish meatballs with garlic mashed potatoes",
+    "tags": [
+      "beef",
+      "pork",
+      "comfort",
+      "meal-prep"
+    ],
+    "heroColor": "#1c4e80",
+    "baseServings": 6
+  },
+  {
+    "id": "hibachi",
+    "title": "Hibachi steak, veggies and fried rice",
+    "tags": [
+      "beef",
+      "japanese-inspired",
+      "meal-prep"
+    ],
+    "heroColor": "#c92a2a",
+    "baseServings": 5
+  },
+  {
+    "id": "cast-iron-chicken-corn",
+    "title": "Cast-iron chicken and charred corn",
+    "tags": [
+      "chicken",
+      "under-45-minutes"
+    ],
+    "heroColor": "#23211f",
+    "baseServings": 4
+  }
+]

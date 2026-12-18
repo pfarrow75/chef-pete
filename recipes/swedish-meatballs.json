@@ -1,0 +1,227 @@
+{
+  "id": "swedish-meatballs",
+  "title": "Swedish meatballs with garlic mashed potatoes",
+  "heroColor": "#1c4e80",
+  "accentColor": "#fcc419",
+  "tags": [
+    "beef",
+    "pork",
+    "comfort",
+    "meal-prep"
+  ],
+  "baseServings": 6,
+  "startServings": 6,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [],
+  "buyingHints": {},
+  "warnings": [],
+  "sections": [
+    {
+      "name": "Meatballs",
+      "ingredients": [
+        {
+          "amount": 3,
+          "unit": "lb",
+          "name": "ground beef (85/15)",
+          "roundingRule": "quarter",
+          "section": "Meatballs",
+          "shoppingKey": "ground beef (85/15)"
+        },
+        {
+          "amount": 1,
+          "unit": "lb",
+          "name": "ground pork",
+          "roundingRule": "quarter",
+          "section": "Meatballs",
+          "shoppingKey": "ground pork"
+        },
+        {
+          "amount": 1.333,
+          "unit": "cup",
+          "name": "panko breadcrumbs",
+          "roundingRule": "frac",
+          "section": "Meatballs",
+          "shoppingKey": "panko breadcrumbs"
+        },
+        {
+          "amount": 0.875,
+          "unit": "cup",
+          "name": "milk",
+          "roundingRule": "frac",
+          "section": "Meatballs",
+          "shoppingKey": "milk"
+        },
+        {
+          "amount": 3,
+          "unit": "",
+          "name": "large eggs",
+          "roundingRule": "whole",
+          "section": "Meatballs",
+          "shoppingKey": "eggs"
+        },
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "large yellow onion, grated",
+          "roundingRule": "half",
+          "section": "Meatballs",
+          "shoppingKey": "yellow onion"
+        },
+        {
+          "amount": 1.25,
+          "unit": "tsp",
+          "name": "ground allspice (or a pinch each of cinnamon and cloves)",
+          "roundingRule": "frac",
+          "section": "Meatballs",
+          "shoppingKey": "ground allspice"
+        },
+        {
+          "amount": 0.667,
+          "unit": "tsp",
+          "name": "ground nutmeg",
+          "roundingRule": "frac",
+          "section": "Meatballs",
+          "shoppingKey": "ground nutmeg"
+        },
+        {
+          "amount": 2.5,
+          "unit": "tsp",
+          "name": "salt",
+          "roundingRule": "frac",
+          "section": "Meatballs",
+          "shoppingKey": "salt"
+        },
+        {
+          "amount": 1.25,
+          "unit": "tsp",
+          "name": "black pepper",
+          "roundingRule": "frac",
+          "section": "Meatballs",
+          "shoppingKey": "black pepper"
+        },
+        {
+          "amount": 2,
+          "unit": "tbsp",
+          "name": "olive oil",
+          "roundingRule": "frac",
+          "section": "Meatballs",
+          "shoppingKey": "olive oil"
+        }
+      ]
+    },
+    {
+      "name": "Gravy",
+      "ingredients": [
+        {
+          "amount": 8,
+          "unit": "tbsp",
+          "name": "butter",
+          "roundingRule": "frac",
+          "section": "Gravy",
+          "shoppingKey": "butter"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "all-purpose flour",
+          "roundingRule": "frac",
+          "section": "Gravy",
+          "shoppingKey": "all-purpose flour"
+        },
+        {
+          "amount": 5,
+          "unit": "cup",
+          "name": "beef broth",
+          "roundingRule": "frac",
+          "section": "Gravy",
+          "shoppingKey": "beef broth"
+        },
+        {
+          "amount": 2.5,
+          "unit": "tbsp",
+          "name": "Worcestershire sauce",
+          "roundingRule": "frac",
+          "section": "Gravy",
+          "shoppingKey": "Worcestershire sauce"
+        },
+        {
+          "amount": 2.5,
+          "unit": "tsp",
+          "name": "Dijon mustard",
+          "roundingRule": "frac",
+          "section": "Gravy",
+          "shoppingKey": "Dijon mustard"
+        },
+        {
+          "amount": 1.25,
+          "unit": "cup",
+          "name": "plain Greek yogurt",
+          "roundingRule": "frac",
+          "section": "Gravy",
+          "shoppingKey": "plain Greek yogurt"
+        }
+      ]
+    },
+    {
+      "name": "Garlic mash",
+      "ingredients": [
+        {
+          "amount": 3,
+          "unit": "lb",
+          "name": "Yukon gold potatoes, peeled and cubed",
+          "roundingRule": "quarter",
+          "section": "Garlic mash",
+          "shoppingKey": "Yukon gold potatoes"
+        },
+        {
+          "amount": 5,
+          "unit": "clove",
+          "name": "garlic, peeled",
+          "roundingRule": "whole",
+          "section": "Garlic mash",
+          "shoppingKey": "garlic"
+        },
+        {
+          "amount": 4.5,
+          "unit": "tbsp",
+          "name": "butter",
+          "roundingRule": "frac",
+          "section": "Garlic mash",
+          "shoppingKey": "butter"
+        },
+        {
+          "amount": 0.75,
+          "unit": "cup",
+          "name": "warm milk",
+          "roundingRule": "frac",
+          "section": "Garlic mash",
+          "shoppingKey": "milk"
+        },
+        {
+          "amount": 1.5,
+          "unit": "tsp",
+          "name": "salt, to taste",
+          "roundingRule": "frac",
+          "section": "Garlic mash",
+          "shoppingKey": "salt"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Start the potatoes. Put the potatoes and garlic in cold salted water, bring to a boil, and simmer until fork-tender, about 18 minutes. Make the meatballs meanwhile.",
+    "Soak the panko. In your largest bowl, soak the panko in the milk about 5 minutes.",
+    "Mix and roll. Add the meats, eggs, onion and spices to the same bowl. Mix gently until just combined and roll about <span data-s=\"60||whole\"></span> meatballs, 1.5 inches each.",
+    "Brown. Brown the meatballs in the oil in <span data-s=\"4||whole\"></span> batches, about 8 minutes per batch, adding oil if dry. Set aside.",
+    "Make the roux. Lower to medium, melt the <span data-s=\"8|tbsp|frac\"></span> butter, whisk in the flour, and cook until light golden, about 2 minutes.",
+    "Build the gravy. Slowly whisk in the broth, scraping the bottom. Add the Worcestershire and Dijon, and simmer until it coats a spoon, about 6 minutes.",
+    "Simmer the meatballs. Return the meatballs and their juices. They don’t need to be fully covered. Cover and simmer on low about 15 minutes, turning them halfway, until 160°F inside.",
+    "Add the yogurt. Off the heat, wait a minute, then stir in the yogurt so it doesn’t curdle.",
+    "Mash. Drain the potatoes and garlic and mash with the butter, milk and salt."
+  ]
+}

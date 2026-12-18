@@ -1,0 +1,138 @@
+{
+  "id": "duck-breast-cherry",
+  "title": "Seared duck breast with cherry pan sauce",
+  "heroColor": "#7b1e4a",
+  "accentColor": "#ffd43b",
+  "tags": [
+    "duck",
+    "bonus",
+    "date-night"
+  ],
+  "baseServings": 2,
+  "startServings": 2,
+  "presets": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "optionalSections": [],
+  "buyingHints": {},
+  "warnings": [
+    {
+      "minServings": 4,
+      "maxServings": null,
+      "message": "At 4 or more, use two skillets. Crowded duck steams and won't render."
+    }
+  ],
+  "sections": [
+    {
+      "name": "Duck",
+      "ingredients": [
+        {
+          "amount": 2,
+          "unit": "",
+          "name": "duck breasts, about 8 to 10 oz each (Pekin)",
+          "roundingRule": "whole",
+          "section": "Duck",
+          "shoppingKey": "duck breasts"
+        },
+        {
+          "amount": 1.5,
+          "unit": "tsp",
+          "name": "kosher salt",
+          "roundingRule": "frac",
+          "section": "Duck",
+          "shoppingKey": "kosher salt"
+        },
+        {
+          "amount": 0.5,
+          "unit": "tsp",
+          "name": "black pepper",
+          "roundingRule": "frac",
+          "section": "Duck",
+          "shoppingKey": "black pepper"
+        }
+      ]
+    },
+    {
+      "name": "Cherry sauce",
+      "ingredients": [
+        {
+          "amount": 1,
+          "unit": "",
+          "name": "shallot, finely minced",
+          "roundingRule": "whole",
+          "section": "Cherry sauce",
+          "shoppingKey": "shallot"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "dry red wine or ruby port",
+          "roundingRule": "frac",
+          "section": "Cherry sauce",
+          "shoppingKey": "dry red wine"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "low-sodium chicken stock",
+          "roundingRule": "frac",
+          "section": "Cherry sauce",
+          "shoppingKey": "chicken stock"
+        },
+        {
+          "amount": 1,
+          "unit": "cup",
+          "name": "pitted cherries, fresh or frozen",
+          "roundingRule": "frac",
+          "section": "Cherry sauce",
+          "shoppingKey": "cherries"
+        },
+        {
+          "amount": 2,
+          "unit": "",
+          "name": "fresh thyme (sprigs)",
+          "roundingRule": "whole",
+          "section": "Cherry sauce",
+          "shoppingKey": "thyme"
+        },
+        {
+          "amount": 1,
+          "unit": "tsp",
+          "name": "honey",
+          "roundingRule": "frac",
+          "section": "Cherry sauce",
+          "shoppingKey": "honey"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "balsamic vinegar",
+          "roundingRule": "frac",
+          "section": "Cherry sauce",
+          "shoppingKey": "balsamic vinegar"
+        },
+        {
+          "amount": 1,
+          "unit": "tbsp",
+          "name": "cold butter",
+          "roundingRule": "frac",
+          "section": "Cherry sauce",
+          "shoppingKey": "butter"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Score. Pat the duck dry. With a sharp knife, score the skin in a tight crosshatch about ¼ inch apart, cutting through the fat but not into the meat.",
+    "Season and dry. Season all over with the salt and pepper. If you have time, refrigerate uncovered for 1 hour or up to overnight for crisper skin.",
+    "Cold-pan start. Place the breasts skin side down in a cold, dry skillet. Turn the heat to medium-low.",
+    "Render. Cook 12 to 15 minutes without moving them, pouring off the fat into a jar every few minutes. The skin should turn deep golden and thin, like crackling. Raise the heat to medium for the last minute if needed.",
+    "Flip and finish. Flip and cook the meat side 1 to 3 minutes, until the thickest part reads 130 to 135°F for medium-rare.",
+    "Rest. Rest skin side up on a board for 8 minutes. Never rest it skin side down, or you'll steam the crust.",
+    "Make the sauce. Pour off all but 1 tablespoon fat. Cook the shallot over medium for 1 minute. Add the wine and reduce by half. Add the stock, cherries, thyme and honey and simmer until syrupy, 5 to 6 minutes.",
+    "Finish and slice. Off the heat, stir in the balsamic and swirl in the cold butter. Remove the thyme and season with a pinch of salt. Slice the duck ¼ inch thick on a bias and spoon the sauce beside it, not over the skin."
+  ]
+}
