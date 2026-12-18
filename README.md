@@ -7,9 +7,15 @@ See `docs/superpowers/plans/` for the build plan.
 ## Development
 
 ```
-npm install   # dev-only: jsdom, for testing the DOM-wiring code
-npm test      # node --test, must be run from the repo root
+npm install   # dev-only: jsdom + the Firebase Emulator Suite + rules-unit-testing
+npm test      # starts the Firestore/Auth emulators, runs node --test, shuts them down
 ```
+
+The test suite exercises real Firestore security rules and real Firestore/Auth
+emulator behavior (not hand-written fakes), so `npm test` needs a JVM on
+`PATH` — the Firebase Emulator Suite is a Java program. If `java -version`
+fails, install a JRE (no root needed — a portable build like Eclipse
+Temurin's `.tar.gz` works: extract it anywhere and add its `bin/` to `PATH`).
 
 ## Shipping a fix to an already-installed phone
 
