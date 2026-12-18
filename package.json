@@ -6,6 +6,10 @@
     "test": "node --test"
   },
   "devDependencies": {
+    "firebase-tools": "^16.0.1",
     "jsdom": "^31.3.0"
+  },
+  "dependencies": {
+    "firebase": "^13.5.1"
   }
 }
