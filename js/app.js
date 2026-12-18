@@ -1,5 +1,8 @@
 import { filterRecipes, uniqueTags } from './list.js';
 import { OFFLINE_MESSAGE, renderMessage } from './render-helpers.js';
+import { getFirebaseAuth } from './firebase-client.js';
+import { completeSignInIfLinkPresent } from './auth.js';
+import { wireAuthControl } from './auth-ui.js';
 
 function renderTags(doc, tags, container, onPick, active) {
   container.innerHTML = '';
@@ -45,6 +48,14 @@ export async function initApp(doc, fetchImpl) {
   const listEl = doc.getElementById('list');
   const searchEl = doc.getElementById('search');
   const tagsEl = doc.getElementById('tags');
+
+  if (!globalThis.__CHEFPETE_TEST__) {
+    const auth = getFirebaseAuth();
+    await completeSignInIfLinkPresent(auth, location.href).catch((err) => {
+      console.error('chefpete: completeSignInIfLinkPresent failed', err);
+    });
+    wireAuthControl(doc, doc.getElementById('auth-control'), auth);
+  }
 
   let recipes;
   try {

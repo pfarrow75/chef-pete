@@ -1,18 +1,22 @@
 import { groupBySection, flattenCombined, renderSteps } from './recipe-view.js';
 import { getChecked as syncGetChecked, setChecked as syncSetChecked } from './sync-store.js';
-import { getFirebaseDb } from './firebase-client.js';
+import { getFirebaseDb, getFirebaseAuth } from './firebase-client.js';
+import { completeSignInIfLinkPresent } from './auth.js';
+import { wireAuthControl } from './auth-ui.js';
 import { OFFLINE_MESSAGE, renderMessage } from './render-helpers.js';
 
-// TODO(Task 4): replace with the real signed-in uid from auth.js — until
-// sign-in lands, checklist writes against the real deployed rules fail
-// (permission-denied), which is expected and temporary for this one session.
-const PLACEHOLDER_UID = 'pending-auth';
+function noopChecklistStore() {
+  return {
+    getChecked: async () => new Set(),
+    setChecked: async () => {},
+  };
+}
 
-function defaultChecklistStore() {
+function realChecklistStore(uid) {
   const db = getFirebaseDb();
   return {
-    getChecked: (recipeId) => syncGetChecked(db, PLACEHOLDER_UID, recipeId),
-    setChecked: (recipeId, rowId, checked) => syncSetChecked(db, PLACEHOLDER_UID, recipeId, rowId, checked),
+    getChecked: (recipeId) => syncGetChecked(db, uid, recipeId),
+    setChecked: (recipeId, rowId, checked) => syncSetChecked(db, uid, recipeId, rowId, checked),
   };
 }
 
@@ -84,7 +88,7 @@ function renderWarnings(recipe, servings, container) {
   container.textContent = matches.map((w) => w.message).join(' ');
 }
 
-export async function initRecipePage(doc, fetchImpl, search, checklistStore = defaultChecklistStore()) {
+export async function initRecipePage(doc, fetchImpl, search, injectedChecklistStore) {
   const id = new URLSearchParams(search).get('id');
   const titleEl = doc.getElementById('title');
   const ledeEl = doc.getElementById('lede');
@@ -124,6 +128,22 @@ export async function initRecipePage(doc, fetchImpl, search, checklistStore = de
 
   let servings = recipe.startServings;
   let view = 'section';
+  let checklistStore = injectedChecklistStore ?? noopChecklistStore();
+
+  if (!injectedChecklistStore) {
+    const auth = getFirebaseAuth();
+    // Review Focus #1: resolve any pending sign-in before the first
+    // sync-store read, so it doesn't race an anonymous (denied) request.
+    await completeSignInIfLinkPresent(auth, location.href).catch((err) => {
+      console.error('chefpete: completeSignInIfLinkPresent failed', err);
+    });
+    checklistStore = auth.currentUser ? realChecklistStore(auth.currentUser.uid) : noopChecklistStore();
+    const authEl = doc.getElementById('auth-control');
+    wireAuthControl(doc, authEl, auth, (user) => {
+      checklistStore = user ? realChecklistStore(user.uid) : noopChecklistStore();
+      refresh();
+    });
+  }
 
   async function refresh() {
     const checkedSet = await checklistStore.getChecked(recipe.id);

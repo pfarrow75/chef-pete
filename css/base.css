@@ -62,6 +62,11 @@ a { color: inherit; }
 
 .band { padding: clamp(16px, 4vw, 32px); }
 
+.auth-control { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.9em; }
+.auth-control input[type="email"] { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: 14px Inter, sans-serif; }
+.auth-control button { border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 6px; padding: 6px 10px; font: 600 14px Inter, sans-serif; cursor: pointer; }
+.auth-control .auth-status { color: var(--mut); }
+
 /* index page */
 .tags-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .tags-bar button { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 4px 10px; font: 600 14px Inter, sans-serif; cursor: pointer; }
