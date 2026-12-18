@@ -9,8 +9,13 @@
 <link rel="stylesheet" href="css/base.css">
 </head>
 <body>
-<h1>Chef Pete</h1>
-<p>Recipe list loads here.</p>
+<header class="band">
+  <h1>Chef Pete</h1>
+  <input id="search" type="search" placeholder="Search recipes or tags…" aria-label="Search recipes">
+  <div id="tags" class="tags-bar"></div>
+</header>
+<main id="list" class="band"></main>
+<script type="module" src="js/app.js"></script>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
