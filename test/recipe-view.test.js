@@ -46,14 +46,14 @@ test('groupBySection groups and scales rows correctly for a non-base serving cou
   const groups = groupBySection(fixtureRecipe(), 8);
   assert.equal(groups.length, 2);
   assert.equal(groups[0].name, 'Marinade');
-  assert.equal(groups[0].rows[0].displayAmount, '4 clove'); // 2 cloves * 8/4
+  assert.equal(groups[0].rows[0].displayAmount, '4 cloves'); // 2 cloves * 8/4
 });
 
 test('flattenCombined sums rows sharing a shoppingKey (same unit/roundingRule)', () => {
   const rows = flattenCombined(fixtureRecipe(), 4);
   const garlicRows = rows.filter((r) => r.shoppingKey === 'garlic');
   assert.equal(garlicRows.length, 1);
-  assert.equal(garlicRows[0].displayAmount, '3 clove'); // 2 + 1 cloves at base servings
+  assert.equal(garlicRows[0].displayAmount, '3 cloves'); // 2 + 1 cloves at base servings
 });
 
 test('flattenCombined keeps shoppingKey:null rows separate even with identical names', () => {
