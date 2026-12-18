@@ -69,7 +69,7 @@
 **Interfaces:**
 - Produces: `js/firebase-client.js` exports `getFirebaseApp()`, `getFirebaseAuth()`, `getFirebaseDb()` — each a singleton, lazily initialized on first call.
 
-Import map (exact bare specifiers every subsequent task relies on):
+Import map (exact bare specifiers every subsequent task relies on — verified against this project's actual installed versions by tracing every real import, not just each package's top-level "browser"/"module" field, since the firestore bundle pulls in four more bare specifiers than that field alone reveals):
 ```
 {"imports": {
   "@firebase/app": "./vendor/firebase/app/index.esm.js",
@@ -78,16 +78,20 @@ Import map (exact bare specifiers every subsequent task relies on):
   "@firebase/component": "./vendor/firebase/component/index.esm.js",
   "@firebase/logger": "./vendor/firebase/logger/index.esm.js",
   "@firebase/util": "./vendor/firebase/util/index.esm.js",
-  "idb": "./vendor/firebase/idb/index.js"
+  "idb": "./vendor/firebase/idb/index.js",
+  "tslib": "./vendor/firebase/tslib/tslib.es6.js",
+  "@firebase/webchannel-wrapper/bloom-blob": "./vendor/firebase/webchannel-wrapper/bloom-blob.js",
+  "@firebase/webchannel-wrapper/webchannel-blob": "./vendor/firebase/webchannel-wrapper/webchannel-blob.js",
+  "re2js": "./vendor/firebase/re2js/index.js"
 }}
 ```
-(Exact filenames inside each vendored directory are whatever `npm ls` / each package's `package.json` "browser"/"module" field names today — copy the directory, then set the import-map target to that real filename; do not rename files.)
+Copy only the exact files each bare specifier's real import chain touches (traced by grepping every candidate file for bare-specifier imports), not whole `dist/` directories — those contain unused node/cjs/rn/test variants and run into tens of MB per package for auth/firestore. The files actually needed: `@firebase/app/dist/esm/index.esm.js`; `@firebase/auth/dist/esm/{index.js,index-C5ZymWcx.js}`; `@firebase/firestore/dist/{index.esm.js,common-DULEIZTY.esm.js}` (exact chunk-hash filename — reverify it hasn't changed if the installed version differs); `@firebase/component/dist/esm/index.esm.js`; `@firebase/logger/dist/esm/index.esm.js`; `@firebase/util/dist/{index.esm.js,postinstall.mjs}`; `idb/build/{index.js,wrap-idb-value.js}`; `tslib/tslib.es6.js`; `@firebase/webchannel-wrapper/dist/{bloom-blob,webchannel-blob}/esm/*_es2018.js`; `re2js/build/index.js`. Total: ~2.3MB. Do not rename any file.
 
 `js/firebase-config.js` is the plain object from `firebase apps:sdkconfig WEB 1:426484247432:web:8b8d4cd8710460f4d8a83d` (already fetched this session — `projectId: "chef-pete"`, `appId: "1:426484247432:web:8b8d4cd8710460f4d8a83d"`, `apiKey: "***REDACTED-FIREBASE-API-KEY***"`, `authDomain: "chef-pete.firebaseapp.com"`, `storageBucket: "chef-pete.firebasestorage.app"`, `messagingSenderId: "426484247432"`). This key is public-by-design (Firebase's security model is rules + auth, not a hidden API key) — committing it is correct, not a leak.
 
 `js/firebase-client.js` initializes Firestore with `persistentLocalCache()` (offline IndexedDB persistence) — this is what makes Review Focus #1/#2 possible; using the plain in-memory default would silently drop offline capability.
 
-- [ ] **Step 1: Vendor the files** per the directory list above. Verify: `du -sh vendor/firebase` reports a sane size (expect roughly 600 KB–1 MB, dominated by `@firebase/auth`); no step here is unit-testable (it's copying static assets), verified instead by Task 2's integration test actually importing through the map.
+- [ ] **Step 1: Vendor the files** per the exact file list above. Verify: `du -sh vendor/firebase` reports roughly 2–2.5 MB; no step here is unit-testable (it's copying static assets), verified instead by Task 2's integration test actually importing through the map.
 - [ ] **Step 2: Write `js/firebase-config.js`** exporting the config object above as the default export.
 - [ ] **Step 3: Write `js/firebase-client.js`** per the Interfaces block, using `initializeApp`, `initializeFirestore` with `persistentLocalCache({tabManager: persistentSingleTabManager()})`, and `getAuth`.
 - [ ] **Step 4: Add the import map to both HTML files**, before the page's own `<script type="module">` tag (import maps must precede any module script that uses them).

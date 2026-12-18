@@ -4,7 +4,7 @@ import { isRecipeRequest, shellMatchOptions } from './js/sw-routes.js';
 // the cache is named from it, so a new version re-installs and replaces
 // the old cached files. Without this, an installed phone never sees a fix
 // (review finding I6).
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL_CACHE = `chefpete-shell-${VERSION}`;
 const RECIPE_CACHE = 'chefpete-recipes-v1';
 
@@ -25,9 +25,26 @@ const SHELL_FILES = [
   'js/schema.js',
   'js/sw-routes.js',
   'js/render-helpers.js',
+  'js/firebase-config.js',
+  'js/firebase-client.js',
   'fonts/archivo-800.woff2',
   'fonts/inter-400.woff2',
   'fonts/inter-600.woff2',
+  'vendor/firebase/app/index.esm.js',
+  'vendor/firebase/auth/index.js',
+  'vendor/firebase/auth/index-C5ZymWcx.js',
+  'vendor/firebase/firestore/index.esm.js',
+  'vendor/firebase/firestore/common-DULEIZTY.esm.js',
+  'vendor/firebase/component/index.esm.js',
+  'vendor/firebase/logger/index.esm.js',
+  'vendor/firebase/util/index.esm.js',
+  'vendor/firebase/util/postinstall.mjs',
+  'vendor/firebase/idb/index.js',
+  'vendor/firebase/idb/wrap-idb-value.js',
+  'vendor/firebase/tslib/tslib.es6.js',
+  'vendor/firebase/webchannel-wrapper/bloom-blob.js',
+  'vendor/firebase/webchannel-wrapper/webchannel-blob.js',
+  'vendor/firebase/re2js/index.js',
 ];
 
 async function recipeFiles() {
