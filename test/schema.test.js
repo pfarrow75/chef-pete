@@ -6,6 +6,8 @@ function validRecipe() {
   return {
     id: 'test-recipe',
     title: 'Test Recipe',
+    lede: 'A short description of the dish.',
+    meta: ['About 40 minutes', 'One pan'],
     heroColor: '#112233',
     accentColor: '#ffffff',
     tags: ['test'],
@@ -52,6 +54,22 @@ test('an ingredient section with no matching sections[].name fails', () => {
   const result = validateRecipe(recipe);
   assert.equal(result.valid, false);
   assert.ok(result.errors.some((e) => e.includes('section')));
+});
+
+test('missing lede fails with an error mentioning lede', () => {
+  const recipe = validRecipe();
+  delete recipe.lede;
+  const result = validateRecipe(recipe);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((e) => e.includes('lede')));
+});
+
+test('meta must be an array of strings', () => {
+  const recipe = validRecipe();
+  recipe.meta = 'not an array';
+  const result = validateRecipe(recipe);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((e) => e.includes('meta')));
 });
 
 test('a warnings entry with maxServings less than minServings fails', () => {

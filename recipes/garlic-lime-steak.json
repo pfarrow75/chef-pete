@@ -1,6 +1,12 @@
 {
   "id": "garlic-lime-steak",
   "title": "Garlic-lime chuck steak with charred broccoli",
+  "lede": "Seared garlic-lime chuck steak sliced thin, with charred garlicky broccoli and cilantro-lime rice. Packs into two-compartment meal prep containers: steak and broccoli on one side, rice on the other.",
+  "meta": [
+    "About 40 minutes",
+    "One large skillet",
+    "No bell peppers or avocado"
+  ],
   "heroColor": "#1f6b3a",
   "accentColor": "#c0eb75",
   "tags": [

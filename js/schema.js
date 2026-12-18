@@ -1,5 +1,5 @@
 const ROUNDING_RULES = new Set(['frac', 'whole', 'half', 'quarter', 'oz', 'fixed', 'ref']);
-const REQUIRED_STRINGS = ['id', 'title', 'heroColor', 'accentColor'];
+const REQUIRED_STRINGS = ['id', 'title', 'lede', 'heroColor', 'accentColor'];
 
 export function validateRecipe(recipe) {
   const errors = [];
@@ -15,6 +15,9 @@ export function validateRecipe(recipe) {
   }
 
   if (!Array.isArray(recipe.tags)) errors.push('tags must be an array');
+  if (!Array.isArray(recipe.meta) || recipe.meta.some((m) => typeof m !== 'string')) {
+    errors.push('meta must be an array of strings');
+  }
   if (typeof recipe.baseServings !== 'number') errors.push('baseServings must be a number');
   if (typeof recipe.startServings !== 'number') errors.push('startServings must be a number');
   if (!Array.isArray(recipe.presets)) errors.push('presets must be an array');

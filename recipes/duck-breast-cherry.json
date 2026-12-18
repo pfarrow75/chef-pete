@@ -1,6 +1,13 @@
 {
   "id": "duck-breast-cherry",
   "title": "Seared duck breast with cherry pan sauce",
+  "lede": "Shatter-crisp skin, rosy meat and a glossy red wine cherry sauce made in the same pan. It's all about patience: a cold pan and slow rendering.",
+  "meta": [
+    "Bonus",
+    "About 40 minutes",
+    "Cold-pan start",
+    "Thermometer helps"
+  ],
   "heroColor": "#7b1e4a",
   "accentColor": "#ffd43b",
   "tags": [

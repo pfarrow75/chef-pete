@@ -1,6 +1,13 @@
 {
   "id": "chicken-piccata",
   "title": "Chicken piccata",
+  "lede": "Thin, golden chicken cutlets in a bright lemon, butter and caper pan sauce, all from one skillet. The skill is in the sauce: glossy, tangy and never greasy.",
+  "meta": [
+    "Pair 1: Italian coast",
+    "About 35 minutes",
+    "One skillet",
+    "Serve with Parmesan risotto"
+  ],
   "heroColor": "#1864ab",
   "accentColor": "#ffd43b",
   "tags": [

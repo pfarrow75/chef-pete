@@ -1,6 +1,13 @@
 {
   "id": "shoyu-ramen-chashu",
   "title": "Shoyu ramen with homemade chashu",
+  "lede": "A two-day craftsman project: rolled pork belly braised until it melts, jammy soy-marinated eggs, a deep chicken and shiitake broth, and your own tare. Nothing here is hard alone; doing all of it is what impresses.",
+  "meta": [
+    "Wildcard",
+    "2 days, mostly hands-off",
+    "Big lidded pot",
+    "Make-ahead friendly"
+  ],
   "heroColor": "#343a40",
   "accentColor": "#ff922b",
   "tags": [

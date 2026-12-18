@@ -1,6 +1,13 @@
 {
   "id": "swedish-meatballs",
   "title": "Swedish meatballs with garlic mashed potatoes",
+  "lede": "Allspice-and-nutmeg beef and pork meatballs simmered in a Worcestershire-Dijon gravy finished with Greek yogurt, over garlic mashed potatoes. About 10 meatballs per serving.",
+  "meta": [
+    "About 60 g protein per serving",
+    "Dutch oven",
+    "Keeps 4 days",
+    "Meatballs and gravy freeze 3 months"
+  ],
   "heroColor": "#1c4e80",
   "accentColor": "#fcc419",
   "tags": [

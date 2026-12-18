@@ -1,6 +1,12 @@
 {
   "id": "kasespatzle",
   "title": "Käsespätzle",
+  "lede": "Alpine cheese noodles: fresh egg dumplings layered with melted mountain cheese and caramelized onions. About an hour, mostly hands-off onion time.",
+  "meta": [
+    "About 1 hour",
+    "Oven 400°F (200°C)",
+    "No bell peppers or avocado"
+  ],
   "heroColor": "#1f4d36",
   "accentColor": "#f2b705",
   "tags": [

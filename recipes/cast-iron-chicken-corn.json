@@ -1,6 +1,13 @@
 {
   "id": "cast-iron-chicken-corn",
   "title": "Cast-iron chicken and charred corn",
+  "lede": "Crackling smoked-paprika chicken over charred corn and white beans, topped with a bright green herb sauce. One skillet, about 45 minutes.",
+  "meta": [
+    "About 45 minutes",
+    "12-inch cast-iron skillet",
+    "Oven 425°F (220°C)",
+    "No bell peppers or avocado"
+  ],
   "heroColor": "#23211f",
   "accentColor": "#f5c518",
   "tags": [

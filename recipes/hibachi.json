@@ -1,6 +1,13 @@
 {
   "id": "hibachi",
   "title": "Hibachi steak, veggies and fried rice",
+  "lede": "Garlic-butter sirloin, seared veggies and crispy fried rice from one hot pan, with yum yum sauce on the side. Cook the rice a day ahead for the crispiest fried rice.",
+  "meta": [
+    "About 50 g protein per serving",
+    "Rice cooked a day ahead",
+    "No bell pepper",
+    "Keeps 4 days"
+  ],
   "heroColor": "#c92a2a",
   "accentColor": "#ffd43b",
   "tags": [

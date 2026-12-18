@@ -1,6 +1,12 @@
 {
   "id": "carnitas",
   "title": "Quick skillet carnitas",
+  "lede": "Crispy orange-and-lime pork carnitas in about 45 minutes, no Dutch oven needed. Built for two-compartment meal prep containers: carnitas and pickled onions on one side, cilantro-lime rice and black beans on the other.",
+  "meta": [
+    "About 45 minutes",
+    "One large skillet",
+    "No bell peppers or avocado"
+  ],
   "heroColor": "#d9480f",
   "accentColor": "#a9e34b",
   "tags": [

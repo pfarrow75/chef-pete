@@ -175,6 +175,20 @@ function titleFromHtml(html) {
   return html.match(/<title>([^<]*)<\/title>/)[1];
 }
 
+function extractLede(html) {
+  const m = html.match(/<p class="lede">([^<]*)<\/p>/);
+  return m ? m[1] : '';
+}
+
+function extractMeta(html) {
+  // newer template: <ul class="meta"><li>...</li>...</ul>
+  // older template: <div class="meta"><span>...</span>...</div>
+  const ul = html.match(/<ul class="meta">([\s\S]*?)<\/ul>/);
+  const block = ul ? ul[1] : (html.match(/<div class="meta">([\s\S]*?)<\/div>/) || [])[1];
+  if (!block) return [];
+  return [...block.matchAll(/<(?:li|span)>([^<]*)<\/(?:li|span)>/g)].map((m) => m[1]);
+}
+
 mkdirSync('recipes', { recursive: true });
 const indexEntries = [];
 let anyInvalid = false;
@@ -190,6 +204,8 @@ for (const entry of RECIPES) {
   const recipe = {
     id: raw.id || entry.id,
     title: titleFromHtml(html),
+    lede: extractLede(html),
+    meta: extractMeta(html),
     heroColor,
     accentColor,
     tags: entry.tags,

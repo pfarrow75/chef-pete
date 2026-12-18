@@ -1,6 +1,13 @@
 {
   "id": "santa-maria-tri-tip",
   "title": "Santa Maria tri-tip",
+  "lede": "The Central Coast California classic: a simple salt, pepper and garlic rub, slow heat, then a hard sear over the fire. Sliced thin against the grain, with fresh salsa on the side.",
+  "meta": [
+    "Pair 2: Backyard",
+    "About 1½ hours plus rub time",
+    "Grill or oven",
+    "Thermometer needed"
+  ],
   "heroColor": "#c2410c",
   "accentColor": "#ffe066",
   "tags": [

@@ -69,6 +69,8 @@ function renderWarnings(recipe, servings, container) {
 export async function initRecipePage(doc, fetchImpl, search) {
   const id = new URLSearchParams(search).get('id');
   const titleEl = doc.getElementById('title');
+  const ledeEl = doc.getElementById('lede');
+  const metaEl = doc.getElementById('meta');
   const presetsEl = doc.getElementById('presets');
   const ingEl = doc.getElementById('ingredients');
   const methodEl = doc.getElementById('method');
@@ -94,6 +96,13 @@ export async function initRecipePage(doc, fetchImpl, search) {
   doc.title = recipe.title;
   doc.documentElement.style.setProperty('--hero', recipe.heroColor);
   doc.documentElement.style.setProperty('--accent', recipe.accentColor);
+  ledeEl.textContent = recipe.lede;
+  metaEl.innerHTML = '';
+  for (const fact of recipe.meta) {
+    const li = doc.createElement('li');
+    li.textContent = fact;
+    metaEl.appendChild(li);
+  }
 
   let servings = recipe.startServings;
   let view = 'section';

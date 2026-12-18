@@ -1,6 +1,13 @@
 {
   "id": "braciole-sunday-gravy",
   "title": "Braciole in Sunday gravy",
+  "lede": "The Italian-American family table: flank steak rolled around prosciutto, provolone and herbs, then braised for hours in red-wine tomato gravy. Slice into pinwheels and serve over rigatoni.",
+  "meta": [
+    "Wildcard",
+    "About 3½ hours, mostly simmering",
+    "Big heavy pot",
+    "Better the next day"
+  ],
   "heroColor": "#a61e1e",
   "accentColor": "#ffd43b",
   "tags": [

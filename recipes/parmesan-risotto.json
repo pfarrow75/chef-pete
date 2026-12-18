@@ -1,6 +1,13 @@
 {
   "id": "parmesan-risotto",
   "title": "Parmesan risotto",
+  "lede": "Creamy, loose and deeply savory, made only with rice, stock, wine, butter and real Parmigiano. Patience and steady stirring do all the work.",
+  "meta": [
+    "Pair 1: Italian coast",
+    "About 40 minutes",
+    "Stand and stir",
+    "Serve with chicken piccata"
+  ],
   "heroColor": "#b35c00",
   "accentColor": "#fff3bf",
   "tags": [

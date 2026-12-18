@@ -17,6 +17,8 @@ const { initRecipePage } = await import('../js/recipe.js');
 
 const SHELL_HTML = `
   <h1 id="title"></h1>
+  <p id="lede"></p>
+  <ul id="meta"></ul>
   <div id="presets"></div>
   <p id="warnings" hidden></p>
   <button id="view-section" aria-pressed="true">By section</button>
@@ -34,6 +36,8 @@ function fixtureRecipe() {
   return {
     id: 'fixture',
     title: 'Fixture Recipe',
+    lede: 'A short, appetizing description of the dish.',
+    meta: ['About 40 minutes', 'One pan'],
     heroColor: '#112233',
     accentColor: '#ffffff',
     baseServings: 4,
@@ -67,6 +71,17 @@ test('renders the recipe title, ingredients, and an optional-section label', asy
   await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture');
   assert.equal(doc.getElementById('title').textContent, 'Fixture Recipe');
   assert.match(doc.getElementById('ingredients').textContent, /Optional heat \(optional\)/);
+});
+
+test('renders the lede and meta facts (review finding I1 — these were dropped from the port entirely)', async () => {
+  const doc = makeDom();
+  const recipe = fixtureRecipe();
+  await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture');
+  assert.equal(doc.getElementById('lede').textContent, 'A short, appetizing description of the dish.');
+  assert.deepEqual(
+    [...doc.querySelectorAll('#meta li')].map((li) => li.textContent),
+    ['About 40 minutes', 'One pan']
+  );
 });
 
 test('clicking a servings preset rescales the visible ingredient amounts', async () => {

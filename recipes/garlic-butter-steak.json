@@ -1,6 +1,13 @@
 {
   "id": "garlic-butter-steak",
   "title": "Garlic butter–basted steak",
+  "lede": "A thick-cut steak with a dark crust, seared in cast iron and basted with foaming garlic-herb butter. The whole house smells incredible before anyone takes a bite.",
+  "meta": [
+    "Pair 2: Backyard",
+    "Dry-brine 1 hour to overnight",
+    "Cast iron",
+    "Thermometer helps"
+  ],
   "heroColor": "#8f1d1d",
   "accentColor": "#ffd43b",
   "tags": [

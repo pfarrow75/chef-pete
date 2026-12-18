@@ -1,6 +1,13 @@
 {
   "id": "jambalaya",
   "title": "Chicken and andouille jambalaya",
+  "lede": "One-pot Cajun rice with browned andouille and chicken thighs. No bell pepper: carrot and celery stand in. Reheats well, so it’s built for meal prep.",
+  "meta": [
+    "About 40 g protein per serving",
+    "One Dutch oven",
+    "No bell pepper",
+    "Keeps 4 days"
+  ],
   "heroColor": "#b8430f",
   "accentColor": "#ffe066",
   "tags": [
