@@ -69,8 +69,9 @@ a { color: inherit; }
 
 .notes-list, .cook-log-list { list-style: none; padding: 0; margin: 0 0 10px; }
 .notes-list li, .cook-log-list li { padding: 8px 0; border-bottom: 1px solid var(--line); }
-#note-form { display: flex; gap: 8px; }
-#note-input { flex: 1; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 16px Inter, sans-serif; }
+.note-form { display: flex; gap: 8px; }
+.note-input { flex: 1; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 16px Inter, sans-serif; }
+.note-input:disabled, #made-it-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .made-it-status { color: var(--mut); margin-left: 8px; }
 
 /* index page */

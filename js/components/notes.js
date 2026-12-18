@@ -11,8 +11,10 @@ export function renderNoteList(doc, notes) {
 
 export function renderNoteForm(doc, onSubmit) {
   const form = doc.createElement('form');
+  form.className = 'note-form';
   const input = doc.createElement('input');
   input.type = 'text';
+  input.className = 'note-input';
   input.placeholder = 'Add a note…';
   input.setAttribute('aria-label', 'Add a note');
   const button = doc.createElement('button');

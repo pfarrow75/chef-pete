@@ -9,8 +9,15 @@ export function renderAuthControl(doc, container, auth, user) {
     span.textContent = `Signed in as ${user.email} · `;
     const btn = doc.createElement('button');
     btn.textContent = 'Sign out';
-    btn.addEventListener('click', () => signOut(auth));
-    container.append(span, btn);
+    const status = doc.createElement('span');
+    status.className = 'auth-status';
+    btn.addEventListener('click', () => {
+      signOut(auth).catch((err) => {
+        status.textContent = 'Could not sign out — try again.';
+        console.error('chefpete: signOut failed', err);
+      });
+    });
+    container.append(span, btn, status);
     return;
   }
 

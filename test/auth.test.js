@@ -71,6 +71,34 @@ test('completeSignInIfLinkPresent completes a real sign-in given the emulator-is
   assert.equal(user.email, email);
 });
 
+test('completeSignInIfLinkPresent prompts for the email when none is stored (review finding I6 — e.g. the link is opened in a different browser/device)', async () => {
+  const email = 'dave@example.com';
+  await requestSignInLink(auth, email);
+  const oobLink = await fetchOobLinkFor(email);
+  localStorage.removeItem('chefpete-sign-in-email'); // simulate a different browser/device
+
+  let prompted = false;
+  const user = await completeSignInIfLinkPresent(auth, oobLink, () => {
+    prompted = true;
+    return email;
+  });
+
+  assert.equal(prompted, true);
+  assert.ok(user);
+  assert.equal(user.email, email);
+});
+
+test('completeSignInIfLinkPresent returns null (not a throw) if the user declines the email prompt', async () => {
+  const email = 'erin@example.com';
+  await requestSignInLink(auth, email);
+  const oobLink = await fetchOobLinkFor(email);
+  localStorage.removeItem('chefpete-sign-in-email');
+
+  const result = await completeSignInIfLinkPresent(auth, oobLink, () => null);
+
+  assert.equal(result, null);
+});
+
 test('onAuthStateChange fires once immediately, then again once sign-in resolves', async () => {
   const email = 'carol@example.com';
   const states = [];

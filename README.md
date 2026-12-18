@@ -35,7 +35,12 @@ falling back to the last-cached copy offline.
 branch deploy) — see below.** `js/firebase-config.js` is committed with
 `apiKey: '__FIREBASE_API_KEY__'` as a placeholder, not a real key, so the
 live site's Firebase features (sign-in, sync) won't work until a deploy
-pipeline is in place to substitute it.
+pipeline is in place to substitute it. Concretely: **the live site right
+now is Session 1 minus checklist persistence** — recipes browse, scale,
+and work offline exactly as before, but checkboxes, notes, and the cook
+log do not persist at all (there is no account to persist them to).
+Session 2's code has also never been exercised in any real browser —
+only against the local emulators and jsdom.
 
 The intended setup: a `.github/workflows/deploy.yml` GitHub Actions
 workflow deploys to Pages on every push to `main`, substituting the real

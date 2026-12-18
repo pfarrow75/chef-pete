@@ -166,3 +166,83 @@ test('clicking "I made this" adds a cook-log entry and shows a brief confirmatio
   assert.equal(doc.querySelectorAll('#cook-log li').length, 1);
   assert.match(doc.getElementById('made-it-status').textContent, /Logged/);
 });
+
+function fakeSyncStoreWithStuckWrites() {
+  const store = fakeSyncStore();
+  // real Firestore write promises don't settle until the server acks —
+  // while offline that never happens, but the local cache (what getNotes/
+  // getCookLog read) already has the mutation. Simulate that: the write
+  // never resolves, but the read-back methods still reflect it immediately
+  // (review finding C1).
+  const realAddNote = store.addNote;
+  const realLogCookedToday = store.logCookedToday;
+  store.addNote = (recipeId, text) => {
+    realAddNote(recipeId, text);
+    return new Promise(() => {}); // never settles
+  };
+  store.logCookedToday = (recipeId, people) => {
+    realLogCookedToday(recipeId, people);
+    return new Promise(() => {}); // never settles
+  };
+  return store;
+}
+
+test('adding a note still appears immediately even if the write never settles (offline, review finding C1)', async () => {
+  const doc = makeDom();
+  const recipe = fixtureRecipe();
+  await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture', fakeSyncStoreWithStuckWrites());
+
+  const input = doc.querySelector('#note-form-container input');
+  const form = doc.querySelector('#note-form-container form');
+  input.value = 'offline note';
+  form.dispatchEvent(new doc.defaultView.Event('submit', { cancelable: true }));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+
+  const notes = [...doc.querySelectorAll('#notes li')].map((li) => li.textContent);
+  assert.deepEqual(notes, ['offline note']);
+});
+
+test('"I made this" still logs and confirms immediately even if the write never settles (offline, review finding C1)', async () => {
+  const doc = makeDom();
+  const recipe = fixtureRecipe();
+  await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture', fakeSyncStoreWithStuckWrites());
+
+  doc.getElementById('made-it-btn').click();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+
+  assert.equal(doc.querySelectorAll('#cook-log li').length, 1);
+  assert.match(doc.getElementById('made-it-status').textContent, /Logged/);
+});
+
+test('a rejected getChecked does not block rendering — the list still shows, just unchecked (review finding I2)', async () => {
+  const doc = makeDom();
+  const recipe = fixtureRecipe();
+  const store = fakeSyncStore();
+  store.getChecked = async () => {
+    throw new Error('simulated Firestore read failure');
+  };
+  await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture', store);
+
+  assert.match(doc.getElementById('ingredients').textContent, /garlic/);
+  const checkbox = doc.querySelector('#ingredients input[type=checkbox]');
+  assert.equal(checkbox.checked, false);
+});
+
+test('signed out: checkboxes are disabled and notes/cook-log show a sign-in prompt instead of silently discarding input (review finding I4)', async () => {
+  const doc = makeDom();
+  const recipe = fixtureRecipe();
+  await initRecipePage(
+    doc,
+    async () => ({ ok: true, json: async () => recipe }),
+    '?id=fixture',
+    fakeSyncStore(),
+    false // simulate the signed-out production state
+  );
+
+  const checkbox = doc.querySelector('#ingredients input[type=checkbox]');
+  assert.equal(checkbox.disabled, true);
+  assert.match(doc.getElementById('notes').textContent, /[Ss]ign in/);
+  assert.match(doc.getElementById('cook-log').textContent, /[Ss]ign in/);
+  assert.equal(doc.querySelector('#note-form-container button').disabled, true);
+  assert.equal(doc.getElementById('made-it-btn').disabled, true);
+});

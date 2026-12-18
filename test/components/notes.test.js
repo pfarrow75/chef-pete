@@ -20,6 +20,13 @@ test('renderNoteList renders an empty list for no notes', () => {
   assert.equal(list.children.length, 0);
 });
 
+test('renderNoteForm carries the styling hooks base.css targets (review finding I5 — Task 7 orphaned #note-form/#note-input)', () => {
+  const doc = makeDoc();
+  const form = renderNoteForm(doc, () => {});
+  assert.ok(form.classList.contains('note-form'));
+  assert.ok(form.querySelector('input').classList.contains('note-input'));
+});
+
 test('renderNoteForm calls onSubmit with the trimmed text and clears the input', () => {
   const doc = makeDoc();
   let submitted;

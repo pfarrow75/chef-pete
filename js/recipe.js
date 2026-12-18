@@ -1,8 +1,4 @@
 import { groupBySection, flattenCombined, renderSteps } from './recipe-view.js';
-import * as syncStoreModule from './sync-store.js';
-import { getFirebaseDb, getFirebaseAuth } from './firebase-client.js';
-import { completeSignInIfLinkPresent } from './auth.js';
-import { wireAuthControl } from './auth-ui.js';
 import { OFFLINE_MESSAGE, renderMessage } from './render-helpers.js';
 import { getRecipe } from './recipe-data.js';
 import { renderIngredientRow } from './components/ingredient-row.js';
@@ -20,8 +16,12 @@ function noopSyncStore() {
   };
 }
 
-function realSyncStore(uid) {
-  const db = getFirebaseDb();
+// db/syncStoreModule are passed in rather than imported at module scope so
+// the whole Firebase SDK graph (~2.3MB of vendored ES modules) can be
+// dynamically imported only when actually needed — a failure anywhere in
+// that graph must not blank the page for recipe browsing, which doesn't
+// need Firebase at all (review finding I8).
+function realSyncStore(db, uid, syncStoreModule) {
   return {
     getChecked: (recipeId) => syncStoreModule.getChecked(db, uid, recipeId),
     setChecked: (recipeId, rowId, checked) => syncStoreModule.setChecked(db, uid, recipeId, rowId, checked),
@@ -38,7 +38,7 @@ function applicableWarnings(recipe, servings) {
   );
 }
 
-function renderIngredients(doc, recipe, servings, view, container, checkedSet, syncStore) {
+function renderIngredients(doc, recipe, servings, view, container, checkedSet, syncStore, signedIn) {
   container.innerHTML = '';
   const groups = view === 'shopping'
     ? [{ name: null, rows: flattenCombined(recipe, servings, checkedSet) }]
@@ -63,7 +63,14 @@ function renderIngredients(doc, recipe, servings, view, container, checkedSet, s
           });
         }
       };
-      list.appendChild(renderIngredientRow(doc, row, onToggle));
+      const item = renderIngredientRow(doc, row, onToggle);
+      // signed out: syncStore is a noop, so a tap would look like it saved
+      // and silently persist nothing (review finding I4) — disable instead.
+      if (!signedIn) {
+        const checkbox = item.querySelector('input[type=checkbox]');
+        if (checkbox) checkbox.disabled = true;
+      }
+      list.appendChild(item);
     }
     container.appendChild(list);
   }
@@ -96,7 +103,7 @@ function renderCookLog(doc, container, log) {
   }
 }
 
-export async function initRecipePage(doc, fetchImpl, search, injectedSyncStore) {
+export async function initRecipePage(doc, fetchImpl, search, injectedSyncStore, injectedSignedIn = Boolean(injectedSyncStore)) {
   const id = new URLSearchParams(search).get('id');
   const titleEl = doc.getElementById('title');
   const ledeEl = doc.getElementById('lede');
@@ -140,32 +147,71 @@ export async function initRecipePage(doc, fetchImpl, search, injectedSyncStore) 
   let servings = recipe.startServings;
   let view = 'section';
   let syncStore = injectedSyncStore ?? noopSyncStore();
+  let signedIn = injectedSignedIn;
+
+  function updateInteractivity() {
+    const formButton = noteFormContainerEl.querySelector('button');
+    const formInput = noteFormContainerEl.querySelector('input');
+    if (formButton) formButton.disabled = !signedIn;
+    if (formInput) formInput.disabled = !signedIn;
+    madeItBtn.disabled = !signedIn;
+  }
 
   if (!injectedSyncStore) {
-    const auth = getFirebaseAuth();
-    // Review Focus #1: resolve any pending sign-in before the first
-    // sync-store read, so it doesn't race an anonymous (denied) request.
-    await completeSignInIfLinkPresent(auth, location.href).catch((err) => {
-      console.error('chefpete: completeSignInIfLinkPresent failed', err);
-    });
-    syncStore = auth.currentUser ? realSyncStore(auth.currentUser.uid) : noopSyncStore();
-    const authEl = doc.getElementById('auth-control');
-    wireAuthControl(doc, authEl, auth, (user) => {
-      syncStore = user ? realSyncStore(user.uid) : noopSyncStore();
-      refresh();
-      refreshNotesAndLog();
-    });
+    try {
+      // The whole Firebase SDK graph (~2.3MB of vendored ES modules) is
+      // dynamically imported here, not statically at the top of this file,
+      // so a failure anywhere in that graph can't blank the page for
+      // recipe browsing, which doesn't need Firebase at all (I8). This is
+      // also the one place in production where auth/sync actually engage.
+      const [{ getFirebaseDb, getFirebaseAuth }, syncStoreModule, { completeSignInIfLinkPresent }, { wireAuthControl }] =
+        await Promise.all([
+          import('./firebase-client.js'),
+          import('./sync-store.js'),
+          import('./auth.js'),
+          import('./auth-ui.js'),
+        ]);
+
+      const auth = getFirebaseAuth();
+      // Wait for Auth to finish restoring any persisted session before
+      // reading currentUser — otherwise every normal reload renders once
+      // signed-out, then again once the session restores (review finding
+      // I3's flicker), and reads Firestore anonymously in between.
+      await auth.authStateReady();
+      // Review Focus #1: resolve any pending sign-in link before the first
+      // sync-store read, so it doesn't race an anonymous (denied) request.
+      await completeSignInIfLinkPresent(auth, location.href).catch((err) => {
+        console.error('chefpete: completeSignInIfLinkPresent failed', err);
+      });
+
+      const db = getFirebaseDb();
+      signedIn = Boolean(auth.currentUser);
+      syncStore = signedIn ? realSyncStore(db, auth.currentUser.uid, syncStoreModule) : noopSyncStore();
+
+      const authEl = doc.getElementById('auth-control');
+      wireAuthControl(doc, authEl, auth, (user) => {
+        signedIn = Boolean(user);
+        syncStore = signedIn ? realSyncStore(db, user.uid, syncStoreModule) : noopSyncStore();
+        updateInteractivity();
+        refresh().catch((err) => console.error('chefpete: refresh failed', err));
+        refreshNotesAndLog().catch((err) => console.error('chefpete: refreshNotesAndLog failed', err));
+      });
+    } catch (err) {
+      console.error('chefpete: Firebase failed to load; sign-in/sync unavailable', err);
+    }
   }
 
   async function refresh() {
-    const checkedSet = await syncStore.getChecked(recipe.id);
-    renderIngredients(doc, recipe, servings, view, ingEl, checkedSet, syncStore);
+    // a failed read degrades to "render everything unchecked" rather than
+    // leaving the page dead on a tap (review finding I2).
+    const checkedSet = await syncStore.getChecked(recipe.id).catch(() => new Set());
+    renderIngredients(doc, recipe, servings, view, ingEl, checkedSet, syncStore, signedIn);
     renderMethod(doc, recipe, servings, methodEl);
     renderWarnings(recipe, servings, warnEl);
     presetsEl.replaceChildren(
       renderServingsPicker(doc, recipe.presets, servings, (preset) => {
         servings = preset;
-        refresh();
+        refresh().catch((err) => console.error('chefpete: refresh failed', err));
       })
     );
     sectionBtn.setAttribute('aria-pressed', String(view === 'section'));
@@ -173,38 +219,53 @@ export async function initRecipePage(doc, fetchImpl, search, injectedSyncStore) 
   }
 
   async function refreshNotesAndLog() {
+    if (!signedIn) {
+      // signed out: syncStore is a noop, so there's nothing real to show —
+      // say so instead of rendering an empty list that reads as "your
+      // notes were deleted" (review finding I4).
+      renderMessage(doc, notesEl, 'Sign in to sync your notes.');
+      renderMessage(doc, cookLogEl, "Sign in to track what you've cooked.");
+      return;
+    }
     notesEl.replaceChildren(renderNoteList(doc, await syncStore.getNotes(recipe.id)));
     renderCookLog(doc, cookLogEl, await syncStore.getCookLog(recipe.id));
   }
 
   noteFormContainerEl.replaceChildren(
     renderNoteForm(doc, (text) => {
-      syncStore.addNote(recipe.id, text).then(refreshNotesAndLog).catch((err) => {
+      // Fire the write and refresh independently — don't chain the refresh
+      // off the write's promise. A real Firestore write promise only
+      // settles once the server acks it; offline, that never happens, so
+      // chaining would mean the note never appears even though the local
+      // cache already has it (review finding C1).
+      syncStore.addNote(recipe.id, text).catch((err) => {
         console.error('chefpete: addNote failed', err);
+      });
+      refreshNotesAndLog().catch((err) => {
+        console.error('chefpete: refreshNotesAndLog failed', err);
       });
     })
   );
+  updateInteractivity();
 
   madeItBtn.addEventListener('click', () => {
-    syncStore
-      .logCookedToday(recipe.id, servings)
-      .then(() => {
-        madeItStatusEl.textContent = 'Logged!';
-        return refreshNotesAndLog();
-      })
-      .catch((err) => {
-        madeItStatusEl.textContent = 'Something went wrong.';
-        console.error('chefpete: logCookedToday failed', err);
-      });
+    syncStore.logCookedToday(recipe.id, servings).catch((err) => {
+      madeItStatusEl.textContent = 'Something went wrong.';
+      console.error('chefpete: logCookedToday failed', err);
+    });
+    madeItStatusEl.textContent = 'Logged!';
+    refreshNotesAndLog().catch((err) => {
+      console.error('chefpete: refreshNotesAndLog failed', err);
+    });
   });
 
   sectionBtn.addEventListener('click', () => {
     view = 'section';
-    refresh();
+    refresh().catch((err) => console.error('chefpete: refresh failed', err));
   });
   shoppingBtn.addEventListener('click', () => {
     view = 'shopping';
-    refresh();
+    refresh().catch((err) => console.error('chefpete: refresh failed', err));
   });
 
   await refresh();
