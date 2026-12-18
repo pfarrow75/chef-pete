@@ -40,20 +40,40 @@ function stripTags(html) {
     .replace(/&#8217;/g, '’');
 }
 
+function nameWords(name) {
+  return name.toLowerCase().match(/[a-z]{4,}/g) || [];
+}
+
+function wordOverlapScore(candidateName, context) {
+  const contextWords = new Set(nameWords(context));
+  return nameWords(candidateName).filter((w) => contextWords.has(w)).length;
+}
+
 function normalizeStepPlaceholders(stepHtml, ingredientRows) {
   // existing data-s values are "amount|unit" (2-part); add the 3rd field
-  // (roundingRule) by matching unit to a known ingredient's rule, falling
-  // back to a unit-based default.
-  return stepHtml.replace(/data-s="([^"]*)"/g, (_m, spec) => {
+  // (roundingRule). Prefer an exact amount+unit match against a real
+  // ingredient row — matching by unit alone can pick an unrelated
+  // ingredient that happens to share a unit (review finding I5). When more
+  // than one row shares the same amount+unit (e.g. two "1 cup" rows), break
+  // the tie by which row's name shares the most words with the step text
+  // the placeholder sits in — the step almost always names the ingredient.
+  return stepHtml.replace(/data-s="([^"]*)"/g, (_m, spec, offset, whole) => {
     const parts = spec.split('|');
     if (parts.length === 3) return `data-s="${spec}"`;
-    const [amount, unit] = parts;
-    const byUnit = ingredientRows.find((r) => r.unit === unit);
-    let rule = byUnit ? byUnit.roundingRule : null;
-    if (!rule) {
-      rule = unit === '' ? 'whole' : ['tbsp', 'tsp', 'cup'].includes(unit) ? 'frac' : 'frac';
+    const [amountStr, unit] = parts;
+    const amount = Number(amountStr);
+    const exactMatches = ingredientRows.filter((r) => r.unit === unit && r.amount === amount);
+    let byRow;
+    if (exactMatches.length > 1) {
+      const context = whole; // the whole step text — short enough to score directly
+      byRow = exactMatches
+        .map((r) => ({ r, score: wordOverlapScore(r.name, context) }))
+        .sort((a, b) => b.score - a.score)[0].r;
+    } else {
+      byRow = exactMatches[0] || ingredientRows.find((r) => r.unit === unit);
     }
-    return `data-s="${amount}|${unit}|${rule}"`;
+    const rule = byRow ? byRow.roundingRule : unit === '' ? 'whole' : 'frac';
+    return `data-s="${amountStr}|${unit}|${rule}"`;
   });
 }
 

@@ -73,19 +73,31 @@ test('renderSteps drops a step built around a data-n placeholder', () => {
   assert.equal(steps.length, 1);
 });
 
-test('"fixed" and "ref" rows display their unit literally, with no leading numeral', () => {
+test('"fixed"/"ref" label-style rows (unit holds the whole display text) show the unit alone', () => {
   const recipe = fixtureRecipe();
   recipe.sections[0].ingredients.push(
     { amount: 0, unit: 'Pinch', name: 'of nutmeg', roundingRule: 'fixed', section: 'Marinade', shoppingKey: null },
     { amount: 1, unit: '1', name: 'bay leaf', roundingRule: 'fixed', section: 'Marinade', shoppingKey: null },
-    { amount: 1, unit: 'cup', name: 'braising liquid, strained', roundingRule: 'ref', section: 'Marinade', shoppingKey: null },
+    { amount: 1, unit: '1 piece', name: 'kombu, about 4 inches', roundingRule: 'fixed', section: 'Marinade', shoppingKey: null },
   );
   const groups = groupBySection(recipe, 8); // non-base servings — must not scale these at all
-  const [, salt, nutmeg, bayLeaf, braisingLiquid] = groups[0].rows;
+  const [, salt, nutmeg, bayLeaf, kombu] = groups[0].rows;
   assert.equal(salt.displayAmount, 'To taste');
   assert.equal(nutmeg.displayAmount, 'Pinch');
   assert.equal(bayLeaf.displayAmount, '1');
-  assert.equal(braisingLiquid.displayAmount, 'cup');
+  assert.equal(kombu.displayAmount, '1 piece');
+});
+
+test('"fixed"/"ref" rows with a real measurement unit show amount+unit literally, unscaled', () => {
+  const recipe = fixtureRecipe();
+  recipe.sections[0].ingredients.push(
+    { amount: 1, unit: 'cup', name: 'braising liquid, strained (from above)', roundingRule: 'ref', section: 'Marinade', shoppingKey: null },
+    { amount: 0.25, unit: 'cup', name: 'braising liquid (from above)', roundingRule: 'ref', section: 'Marinade', shoppingKey: null },
+  );
+  const groups = groupBySection(recipe, 8); // non-base servings — must not scale these at all
+  const [, , liquidWhole, liquidQuarter] = groups[0].rows;
+  assert.equal(liquidWhole.displayAmount, '1 cup');
+  assert.equal(liquidQuarter.displayAmount, '¼ cup');
 });
 
 test('checked state survives across groupBySection and flattenCombined at different servings', () => {

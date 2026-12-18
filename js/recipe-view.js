@@ -1,15 +1,24 @@
 import { scaleAmount, formatAmount } from './scale.js';
 import { getChecked } from './store.js';
 
+// "fixed"/"ref" rows come in two shapes in the source data:
+//  - label-style: `unit` carries the entire display text (e.g. unit:"Pinch"
+//    name:"of nutmeg", or unit:"1" name:"bay leaf") — `amount` is a dummy
+//    value never shown.
+//  - real-unit: `unit` is an actual measurement unit (e.g. "cup", for "1 cup
+//    braising liquid, strained") — both `amount` and `unit` are meaningful
+//    and shown together, just never independently scaled.
+const REAL_MEASUREMENT_UNITS = new Set([
+  'cup', 'tbsp', 'tsp', 'lb', 'oz', 'clove', 'stalk', 'can', 'bunch', 'head', 'inch', 'slice', 'piece', 'sprig',
+]);
+
 function scaleRow(row, baseServings, servings, checkedSet, rowId) {
-  // "fixed"/"ref" rows carry their whole display quantity in `unit` (e.g.
-  // unit:"Pinch" name:"of nutmeg", or unit:"1" name:"bay leaf" for a literal
-  // count) — `amount` there is a dummy value, never shown on its own.
   if (row.roundingRule === 'fixed' || row.roundingRule === 'ref') {
+    const isRealUnit = REAL_MEASUREMENT_UNITS.has(row.unit.trim().toLowerCase());
     return {
       ...row,
       _amount: row.amount,
-      displayAmount: row.unit,
+      displayAmount: isRealUnit ? formatAmount(row.amount, row.unit) : row.unit,
       checked: checkedSet.has(rowId),
       rowIds: [rowId],
     };
