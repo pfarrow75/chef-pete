@@ -16,7 +16,7 @@
 - No bundler for shipped code, same as Session 1 — the Firebase SDK is vendored as plain ES modules + an import map, not a CDN `<script src>` and not a bundled output.
 - Firebase project: `chef-pete` (Firestore native-mode database created; Auth email-link enabled with `passwordRequired: false`; authorized domains include `pfarrow75.github.io`; Web app registered, `appId: 1:426484247432:web:8b8d4cd8710460f4d8a83d`).
 - Every Firestore document any client can reach must be scoped under `users/{uid}/...` and rules must check `request.auth.uid == uid` — this is a single-user app today, but the rule is written as if it weren't, since "single user" is a fact about usage, not something to special-case in the security model.
-- This sandbox has no Java and no root access, so the Firebase emulator suite (which needs a JVM) can't run here. `js/sync-store.js` and `js/auth.js` take their Firestore/Auth instance as an injected parameter (defaulting to the real `getFirebaseDb()`/`getFirebaseAuth()`), so Tasks 3/4's tests run against small hand-written in-memory fakes instead — real logic, fake backend. The security **rules themselves** can't be exercised by a fake client (a fake has no rules engine), so Task 2 deploys the real rules and defers verifying they actually block cross-UID access to a manual check in the Firebase console's Rules Playground — flagged the same way as this plan's phone-only steps.
+- This sandbox has no root access, so the Firebase emulator suite (which needs a JVM) runs on a portable Java 25 JRE installed under `~/.local/java` (not a system package) — `firebase.json`'s `emulators` block configures Firestore (8080) + Auth (9099) + the Emulator UI (4000). `js/sync-store.js` and `js/auth.js` still take their Firestore/Auth instance as an injected parameter (defaulting to the real `getFirebaseDb()`/`getFirebaseAuth()`), so Tasks 3/4's tests run against the **real emulator** via `@firebase/rules-unit-testing`, not a hand-written fake — this is what lets Task 2's security rules get a real, automated test instead of only a manual console check.
 - Sign-in is passwordless email-link only (Session 1's grilling decision — avoids the $99/yr Apple Developer trap of Sign in with Apple).
 - `js/store.js` (Session 1's localStorage-only checklist persistence) is retired this session, replaced by the Firestore-backed layer — delete it once nothing imports it.
 
@@ -101,9 +101,10 @@ Import map (exact bare specifiers every subsequent task relies on):
 
 **Files:**
 - Modify: `firestore.rules` (replace Session 1's deny-all placeholder)
+- Create: `test/firestore-rules.test.js` (via `@firebase/rules-unit-testing` against the local emulator)
 
 **Interfaces:**
-- Produces: deployed rules enforcing the schema below; consumed by every write in Task 3. No automated test in this repo (see Global Constraints — no Java/emulator in this sandbox); verified manually per Step 3.
+- Produces: deployed rules enforcing the schema below; consumed by every write in Task 3.
 
 Collections (all under `users/{uid}/`, `uid` = the signed-in user's Firebase Auth UID):
 ```
@@ -124,21 +125,24 @@ service cloud.firestore {
 }
 ```
 
-- [ ] **Step 1: Write the real rules** above, replacing the deny-all placeholder.
-- [ ] **Step 2: Deploy** — `firebase deploy --only firestore:rules` (a real external effect on the live project — confirm before running if anything about the rules changed from what's shown above).
-- [ ] **Step 3: Manual verify (flagged — needs Peter, not automatable here)**: in the Firebase console → Firestore → Rules → Rules Playground, simulate a `get` on `users/OTHER_UID/recipes/x` authenticated as a different UID and confirm it's denied; simulate the same path authenticated as that same UID and confirm it's allowed. This is the one real test these rules get until Java/an emulator is available.
-- [ ] **Step 4: Commit.**
+- [ ] **Step 1: Add `@firebase/rules-unit-testing` as a dev dependency.**
+- [ ] **Step 2: Write failing tests** in `test/firestore-rules.test.js` against `firebase emulators:exec` (or a test-level `initializeTestEnvironment`/`assertSucceeds`/`assertFails` setup pointed at the already-running emulator — pin whichever this task's implementer finds reliable in this harness, since `rules-unit-testing`'s API has shifted across SDK versions; the test's *behavior*, not its exact setup call, is what's pinned): an authenticated UID A can read/write `users/A/recipes/x`; UID A is denied reading or writing `users/B/recipes/x`; an unauthenticated client is denied both.
+- [ ] **Step 3: Run against the emulator with the still-deny-all rules, verify they fail.**
+- [ ] **Step 4: Write the real rules** above.
+- [ ] **Step 5: Run, verify pass.**
+- [ ] **Step 6: Deploy** — `firebase deploy --only firestore:rules` (a real external effect on the live project — confirm before running if anything about the rules changed from what's shown above).
+- [ ] **Step 7: Commit.**
 
 ---
 
 ### Task 3: `js/sync-store.js` — offline-first Firestore read/write layer
 
 **Files:**
-- Create: `js/sync-store.js`, `test/sync-store.test.js`, `test/fakes/fake-firestore.js` (the in-memory test double — see Global Constraints)
+- Create: `js/sync-store.js`, `test/sync-store.test.js`
 - Delete: `js/store.js`, `test/store.test.js` (superseded)
 
 **Interfaces:**
-- Consumes: a Firestore-like `db` object — in production, `getFirebaseDb()` (Task 1); in tests, `test/fakes/fake-firestore.js`'s fake.
+- Consumes: a Firestore-like `db` object — in production, `getFirebaseDb()` (Task 1); in tests, a real Firestore instance scoped to a fixed test UID, obtained from `@firebase/rules-unit-testing`'s `initializeTestEnvironment({projectId: 'chef-pete', firestore: {host: '127.0.0.1', port: 8080}})` → `testEnv.authenticatedContext(TEST_UID).firestore()`, running against the already-started local emulator (same emulator Task 2 tests against; no admin SDK or project credentials needed, since the emulator accepts any project ID).
 - Produces (replaces `js/store.js`'s two functions with these, same names/shapes where possible so Task 7's component callers barely change — every function takes the `db` as its first argument so a caller can inject a fake, defaulting to the real one for production call sites):
   - `getChecked(db, recipeId: string) -> Promise<Set<string>>` (was synchronous over localStorage; now async over Firestore — every caller in Task 6/7 must `await` it)
   - `setChecked(db, recipeId: string, rowId: string, checked: boolean) -> Promise<void>`
@@ -147,13 +151,11 @@ service cloud.firestore {
   - `getCookLog(db, recipeId: string) -> Promise<{date, people}[]>`
   - `logCookedToday(db, recipeId: string, people: number) -> Promise<void>`
 
-All six functions read through Firestore's local cache first in production (so Review Focus #1/#2 hold without any manual offline-handling code in this file — `persistentLocalCache` from Task 1 does this at the SDK level); writes use `setDoc`/`addDoc` normally, which Firestore itself queues when offline and flushes on reconnect. The fake used in tests has no concept of "offline" — it's an in-memory `Map`, which is enough to prove `sync-store.js`'s own logic (query shapes, sort order, path scoping) but **cannot** prove Firestore's actual offline-queue-and-flush behavior; that stays a manual/Firebase-console thing per Task 8's acceptance steps.
+All six functions read through Firestore's local cache first in production (so Review Focus #1/#2 hold without any manual offline-handling code in this file — `persistentLocalCache` from Task 1 does this at the SDK level); writes use `setDoc`/`addDoc` normally, which Firestore itself queues when offline and flushes on reconnect. Testing against the real emulator (rather than a hand-rolled fake) proves `sync-store.js`'s query shapes, sort order, and path scoping against Firestore's actual semantics, and incidentally re-exercises Task 2's rules for the `TEST_UID` they're scoped to — though Task 2's dedicated rules tests remain the authoritative check for cross-UID denial. It still **cannot** prove Firestore's actual offline-queue-and-flush behavior on a real network transition; that stays a manual/Firebase-console thing per Task 8's acceptance steps. Call `testEnv.cleanup()` after the suite and clear Firestore data between tests with `testEnv.clearFirestore()` so one test's writes don't leak into the next.
 
-**`test/fakes/fake-firestore.js`** implements just the modular-SDK calls `sync-store.js` makes — `doc()`, `setDoc()`, `getDoc()`, `collection()`, `addDoc()`, `getDocs()`, `query()`, `orderBy()` — backed by a plain object keyed by path string, so it has no dependency on `@firebase/firestore` at all (tests for this module never touch the vendored SDK or the network).
-
-- [ ] **Step 1: Write failing tests** in `test/sync-store.test.js` against the fake: `setChecked` then `getChecked` round-trips for one recipe; two different recipe IDs don't leak into each other; `addNote` then `getNotes` returns newest-first; `logCookedToday` appends rather than overwrites (two calls on the same day produce two cook-log entries, matching "made it" being a log, not a flag).
-- [ ] **Step 2: Run, verify fail** (module doesn't exist yet).
-- [ ] **Step 3: Implement `test/fakes/fake-firestore.js`, then `js/sync-store.js`.**
+- [ ] **Step 1: Write failing tests** in `test/sync-store.test.js` against the emulator-backed `db` described above: `setChecked` then `getChecked` round-trips for one recipe; two different recipe IDs don't leak into each other; `addNote` then `getNotes` returns newest-first; `logCookedToday` appends rather than overwrites (two calls on the same day produce two cook-log entries, matching "made it" being a log, not a flag).
+- [ ] **Step 2: Run** (with the emulator already running — either started separately beforehand, or by wrapping the run as `firebase emulators:exec --only firestore "node --test test/sync-store.test.js"`) **and verify fail** (module doesn't exist yet).
+- [ ] **Step 3: Implement `js/sync-store.js`.**
 - [ ] **Step 4: Run, verify pass.**
 - [ ] **Step 5: Delete `js/store.js` and `test/store.test.js`**; grep the repo for any remaining import of `js/store.js` and fix it (there should be none left after Task 7, but Task 3 runs before Task 7 in this plan's order — if Task 7 hasn't landed yet, `js/recipe.js` still imports the old `setChecked` from `js/store.js` synchronously; leave `js/recipe.js`'s import pointed at `js/sync-store.js` with `await` and the real `db` added now, as a minimal compile-fix, and let Task 7 do the fuller component extraction around it).
 - [ ] **Step 6: Commit.**
@@ -167,14 +169,16 @@ All six functions read through Firestore's local cache first in production (so R
 - Modify: `index.html`, `recipe.html` (a small sign-in/sign-out header control), `js/app.js`, `js/recipe.js`
 
 **Interfaces:**
-- Consumes: an Auth-like object — in production, `getFirebaseAuth()` (Task 1); in tests, a small hand-written fake (`test/fakes/fake-auth.js`) exposing stub `sendSignInLinkToEmail`/`isSignInWithEmailLink`/`signInWithEmailLink`/`onAuthStateChanged` that record their calls, same pattern as Task 3's fake Firestore.
+- Consumes: an Auth-like object — in production, `getFirebaseAuth()` (Task 1); in tests, a real `Auth` instance from `@firebase/auth`, initialized against a throwaway `initializeApp({projectId: 'chef-pete', apiKey: 'fake-api-key'})` and pointed at the local Auth emulator with `connectAuthEmulator(auth, 'http://127.0.0.1:9099', {disableWarnings: true})` — no fake object; the real SDK talking to the real (local) emulator.
 - Produces: `requestSignInLink(auth, email: string) -> Promise<void>` (calls `sendSignInLinkToEmail`, stores the email in `localStorage` under a fixed key so the same browser can complete the flow without re-typing it — this is the one remaining localStorage use in the app, unrelated to the retired checklist store), `completeSignInIfLinkPresent(auth, locationHref: string) -> Promise<User | null>` (checks `isSignInWithEmailLink`, completes it if so), `onAuthStateChange(auth, callback: (user: User | null) => void) -> unsubscribe function`.
 
-- [ ] **Step 1: Write failing tests** against the fake: `requestSignInLink` calls the fake's `sendSignInLinkToEmail` with the right `actionCodeSettings.url` (must point back at `recipe.html`-or-`index.html` on the real deployed origin `https://pfarrow75.github.io/chef-pete/`, not `localhost`) and the given email; `completeSignInIfLinkPresent` returns `null` for a plain URL with no sign-in-link params and calls the fake's `signInWithEmailLink` for one that has them; `onAuthStateChange` fires once immediately with the current state and again when the fake's `onAuthStateChanged` invokes its stored callback.
-- [ ] **Step 2: Run, verify fail.**
-- [ ] **Step 3: Implement `test/fakes/fake-auth.js`, then `js/auth.js`.**
+The Auth emulator never sends real email — it logs the generated sign-in link instead, retrievable via `GET http://127.0.0.1:9099/emulator/v1/projects/chef-pete/oobCodes`, which returns the pending codes including the real `oobLink`. Tests use that endpoint to get a genuine sign-in link and drive `completeSignInIfLinkPresent` with it end-to-end, rather than stubbing `signInWithEmailLink`.
+
+- [ ] **Step 1: Write failing tests** against the real Auth emulator: `requestSignInLink` calls real `sendSignInLinkToEmail` with the right `actionCodeSettings.url` (must point back at `recipe.html`-or-`index.html` on the real deployed origin `https://pfarrow75.github.io/chef-pete/`, not `localhost`) for a given email, then fetch `/emulator/v1/projects/chef-pete/oobCodes` and assert a matching entry exists for that email with a `url` built from the configured `actionCodeSettings.url`; `completeSignInIfLinkPresent` returns `null` for a plain URL with no sign-in-link params, and — given the real `oobLink` fetched from the emulator for a fresh `requestSignInLink` call — completes sign-in and resolves to a non-null `User` whose `email` matches; `onAuthStateChange` fires once immediately with the current (signed-out) state and again once that sign-in resolves.
+- [ ] **Step 2: Run** (emulator running, e.g. `firebase emulators:exec --only auth "node --test test/auth.test.js"`) **and verify fail.**
+- [ ] **Step 3: Implement `js/auth.js`.**
 - [ ] **Step 4: Run, verify pass.**
-- [ ] **Step 5: Wire a minimal sign-in control into both pages**: an email `<input>` + "Email me a sign-in link" button when signed out; "Signed in as <email> · Sign out" when signed in. On page load, call `completeSignInIfLinkPresent(location.href)` before anything else reads from `sync-store.js` (Review Focus #1 — reading Firestore before auth resolves would read as an anonymous/denied request under Task 2's rules). Manual verify (flagged, needs Peter's browser + a real inbox): request a link, receive the email, tap it, land back in the app signed in.
+- [ ] **Step 5: Wire a minimal sign-in control into both pages**: an email `<input>` + "Email me a sign-in link" button when signed out; "Signed in as <email> · Sign out" when signed in. On page load, call `completeSignInIfLinkPresent(location.href)` before anything else reads from `sync-store.js` (Review Focus #1 — reading Firestore before auth resolves would read as an anonymous/denied request under Task 2's rules). Manual verify (flagged, needs Peter's browser + a real inbox, since this step is against the live project, not the emulator): request a link, receive the email, tap it, land back in the app signed in.
 - [ ] **Step 6: Commit.**
 
 ---
