@@ -73,6 +73,21 @@ test('renderSteps drops a step built around a data-n placeholder', () => {
   assert.equal(steps.length, 1);
 });
 
+test('"fixed" and "ref" rows display their unit literally, with no leading numeral', () => {
+  const recipe = fixtureRecipe();
+  recipe.sections[0].ingredients.push(
+    { amount: 0, unit: 'Pinch', name: 'of nutmeg', roundingRule: 'fixed', section: 'Marinade', shoppingKey: null },
+    { amount: 1, unit: '1', name: 'bay leaf', roundingRule: 'fixed', section: 'Marinade', shoppingKey: null },
+    { amount: 1, unit: 'cup', name: 'braising liquid, strained', roundingRule: 'ref', section: 'Marinade', shoppingKey: null },
+  );
+  const groups = groupBySection(recipe, 8); // non-base servings — must not scale these at all
+  const [, salt, nutmeg, bayLeaf, braisingLiquid] = groups[0].rows;
+  assert.equal(salt.displayAmount, 'To taste');
+  assert.equal(nutmeg.displayAmount, 'Pinch');
+  assert.equal(bayLeaf.displayAmount, '1');
+  assert.equal(braisingLiquid.displayAmount, 'cup');
+});
+
 test('checked state survives across groupBySection and flattenCombined at different servings', () => {
   const recipe = fixtureRecipe();
   setChecked(recipe.id, '0:1', true); // Marinade's "salt" row (unmerged — shoppingKey: null)

@@ -2,6 +2,19 @@ import { scaleAmount, formatAmount } from './scale.js';
 import { getChecked } from './store.js';
 
 function scaleRow(row, baseServings, servings, checkedSet, rowId) {
+  // "fixed"/"ref" rows carry their whole display quantity in `unit` (e.g.
+  // unit:"Pinch" name:"of nutmeg", or unit:"1" name:"bay leaf" for a literal
+  // count) — `amount` there is a dummy value, never shown on its own.
+  if (row.roundingRule === 'fixed' || row.roundingRule === 'ref') {
+    return {
+      ...row,
+      _amount: row.amount,
+      displayAmount: row.unit,
+      checked: checkedSet.has(rowId),
+      rowIds: [rowId],
+    };
+  }
+
   const amount = scaleAmount(row.amount, baseServings, servings, row.roundingRule);
   return {
     ...row,
