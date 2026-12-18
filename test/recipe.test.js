@@ -36,11 +36,8 @@ const SHELL_HTML = `
   <button id="view-shopping" aria-pressed="false">Shopping list</button>
   <div id="ingredients"></div>
   <div id="method"></div>
-  <ul id="notes"></ul>
-  <form id="note-form">
-    <input id="note-input" type="text">
-    <button type="submit">Add note</button>
-  </form>
+  <div id="notes"></div>
+  <div id="note-form-container"></div>
   <button id="made-it-btn" type="button">I made this</button>
   <span id="made-it-status"></span>
   <ul id="cook-log"></ul>
@@ -134,7 +131,7 @@ test('notes and cook log render nothing (not an error) when their fetch is empty
   const doc = makeDom();
   const recipe = fixtureRecipe();
   await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture', fakeSyncStore());
-  assert.equal(doc.getElementById('notes').children.length, 0);
+  assert.equal(doc.querySelectorAll('#notes li').length, 0);
   assert.equal(doc.getElementById('cook-log').children.length, 0);
 });
 
@@ -143,13 +140,14 @@ test('adding a note appends it to the rendered list, newest first', async () => 
   const recipe = fixtureRecipe();
   await initRecipePage(doc, async () => ({ ok: true, json: async () => recipe }), '?id=fixture', fakeSyncStore());
 
-  const input = doc.getElementById('note-input');
+  const input = doc.querySelector('#note-form-container input');
+  const form = doc.querySelector('#note-form-container form');
   input.value = 'first note';
-  doc.getElementById('note-form').dispatchEvent(new doc.defaultView.Event('submit', { cancelable: true }));
+  form.dispatchEvent(new doc.defaultView.Event('submit', { cancelable: true }));
   await new Promise((resolve) => setTimeout(resolve, 0));
 
   input.value = 'second note';
-  doc.getElementById('note-form').dispatchEvent(new doc.defaultView.Event('submit', { cancelable: true }));
+  form.dispatchEvent(new doc.defaultView.Event('submit', { cancelable: true }));
   await new Promise((resolve) => setTimeout(resolve, 0));
 
   const notes = [...doc.querySelectorAll('#notes li')].map((li) => li.textContent);

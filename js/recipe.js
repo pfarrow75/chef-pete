@@ -4,6 +4,10 @@ import { getFirebaseDb, getFirebaseAuth } from './firebase-client.js';
 import { completeSignInIfLinkPresent } from './auth.js';
 import { wireAuthControl } from './auth-ui.js';
 import { OFFLINE_MESSAGE, renderMessage } from './render-helpers.js';
+import { getRecipe } from './recipe-data.js';
+import { renderIngredientRow } from './components/ingredient-row.js';
+import { renderServingsPicker } from './components/servings-picker.js';
+import { renderNoteList, renderNoteForm } from './components/notes.js';
 
 function noopSyncStore() {
   return {
@@ -52,28 +56,14 @@ function renderIngredients(doc, recipe, servings, view, container, checkedSet, s
     const list = doc.createElement('ul');
     list.className = 'ing-list';
     for (const row of group.rows) {
-      const item = doc.createElement('li');
-      item.className = row.checked ? 'done' : '';
-      const label = doc.createElement('label');
-      const checkbox = doc.createElement('input');
-      checkbox.type = 'checkbox';
-      checkbox.checked = row.checked;
-      // toggle in place rather than re-rendering the whole list from inside
-      // its own change handler — re-rendering here destroys the element
-      // that dispatched the event, a known source of swallowed taps on iOS
-      // (review finding I9).
-      checkbox.addEventListener('change', () => {
+      const onToggle = (checked) => {
         for (const rowId of row.rowIds) {
-          syncStore.setChecked(recipe.id, rowId, checkbox.checked).catch((err) => {
+          syncStore.setChecked(recipe.id, rowId, checked).catch((err) => {
             console.error('chefpete: setChecked failed', err);
           });
         }
-        item.className = checkbox.checked ? 'done' : '';
-      });
-      label.appendChild(checkbox);
-      label.appendChild(doc.createTextNode(` ${row.displayAmount} ${row.name}`));
-      item.appendChild(label);
-      list.appendChild(item);
+      };
+      list.appendChild(renderIngredientRow(doc, row, onToggle));
     }
     container.appendChild(list);
   }
@@ -94,15 +84,6 @@ function renderWarnings(recipe, servings, container) {
   const matches = applicableWarnings(recipe, servings);
   container.hidden = matches.length === 0;
   container.textContent = matches.map((w) => w.message).join(' ');
-}
-
-function renderNotes(doc, container, notes) {
-  container.innerHTML = '';
-  for (const note of notes) {
-    const li = doc.createElement('li');
-    li.textContent = note.text;
-    container.appendChild(li);
-  }
 }
 
 function renderCookLog(doc, container, log) {
@@ -127,8 +108,7 @@ export async function initRecipePage(doc, fetchImpl, search, injectedSyncStore) 
   const sectionBtn = doc.getElementById('view-section');
   const shoppingBtn = doc.getElementById('view-shopping');
   const notesEl = doc.getElementById('notes');
-  const noteFormEl = doc.getElementById('note-form');
-  const noteInputEl = doc.getElementById('note-input');
+  const noteFormContainerEl = doc.getElementById('note-form-container');
   const cookLogEl = doc.getElementById('cook-log');
   const madeItBtn = doc.getElementById('made-it-btn');
   const madeItStatusEl = doc.getElementById('made-it-status');
@@ -136,9 +116,7 @@ export async function initRecipePage(doc, fetchImpl, search, injectedSyncStore) 
   let recipe;
   try {
     if (!id) throw new Error('no recipe id in URL');
-    const res = await fetchImpl(`recipes/${id}.json`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    recipe = await res.json();
+    recipe = await getRecipe(fetchImpl, id);
   } catch {
     renderMessage(doc, ingEl, OFFLINE_MESSAGE);
     methodEl.innerHTML = '';
@@ -184,29 +162,28 @@ export async function initRecipePage(doc, fetchImpl, search, injectedSyncStore) 
     renderIngredients(doc, recipe, servings, view, ingEl, checkedSet, syncStore);
     renderMethod(doc, recipe, servings, methodEl);
     renderWarnings(recipe, servings, warnEl);
+    presetsEl.replaceChildren(
+      renderServingsPicker(doc, recipe.presets, servings, (preset) => {
+        servings = preset;
+        refresh();
+      })
+    );
     sectionBtn.setAttribute('aria-pressed', String(view === 'section'));
     shoppingBtn.setAttribute('aria-pressed', String(view === 'shopping'));
   }
 
   async function refreshNotesAndLog() {
-    renderNotes(doc, notesEl, await syncStore.getNotes(recipe.id));
+    notesEl.replaceChildren(renderNoteList(doc, await syncStore.getNotes(recipe.id)));
     renderCookLog(doc, cookLogEl, await syncStore.getCookLog(recipe.id));
   }
 
-  noteFormEl.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const text = noteInputEl.value.trim();
-    if (!text) return;
-    syncStore
-      .addNote(recipe.id, text)
-      .then(() => {
-        noteInputEl.value = '';
-        return refreshNotesAndLog();
-      })
-      .catch((err) => {
+  noteFormContainerEl.replaceChildren(
+    renderNoteForm(doc, (text) => {
+      syncStore.addNote(recipe.id, text).then(refreshNotesAndLog).catch((err) => {
         console.error('chefpete: addNote failed', err);
       });
-  });
+    })
+  );
 
   madeItBtn.addEventListener('click', () => {
     syncStore
@@ -220,19 +197,6 @@ export async function initRecipePage(doc, fetchImpl, search, injectedSyncStore) 
         console.error('chefpete: logCookedToday failed', err);
       });
   });
-
-  presetsEl.innerHTML = '';
-  for (const preset of recipe.presets) {
-    const btn = doc.createElement('button');
-    btn.textContent = String(preset);
-    btn.setAttribute('aria-pressed', String(preset === servings));
-    btn.addEventListener('click', () => {
-      servings = preset;
-      for (const b of presetsEl.children) b.setAttribute('aria-pressed', String(Number(b.textContent) === servings));
-      refresh();
-    });
-    presetsEl.appendChild(btn);
-  }
 
   sectionBtn.addEventListener('click', () => {
     view = 'section';

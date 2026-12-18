@@ -3,6 +3,8 @@ import { OFFLINE_MESSAGE, renderMessage } from './render-helpers.js';
 import { getFirebaseAuth } from './firebase-client.js';
 import { completeSignInIfLinkPresent } from './auth.js';
 import { wireAuthControl } from './auth-ui.js';
+import { getRecipeIndex } from './recipe-data.js';
+import { renderRecipeCard } from './components/card.js';
 
 function renderTags(doc, tags, container, onPick, active) {
   container.innerHTML = '';
@@ -27,20 +29,7 @@ function renderCards(doc, recipes, container) {
     return;
   }
   for (const recipe of recipes) {
-    const card = doc.createElement('a');
-    card.href = `recipe.html?id=${encodeURIComponent(recipe.id)}`;
-    card.className = 'card';
-    card.style.setProperty('--hero', recipe.heroColor);
-    const swatch = doc.createElement('span');
-    swatch.className = 'swatch';
-    const title = doc.createElement('span');
-    title.className = 'title';
-    title.textContent = recipe.title;
-    const tags = doc.createElement('span');
-    tags.className = 'tags';
-    tags.textContent = recipe.tags.join(', ');
-    card.append(swatch, title, tags);
-    container.appendChild(card);
+    container.appendChild(renderRecipeCard(doc, recipe));
   }
 }
 
@@ -59,9 +48,7 @@ export async function initApp(doc, fetchImpl) {
 
   let recipes;
   try {
-    const res = await fetchImpl('recipes/index.json');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    recipes = await res.json();
+    recipes = await getRecipeIndex(fetchImpl);
   } catch {
     renderMessage(doc, listEl, OFFLINE_MESSAGE);
     tagsEl.innerHTML = '';
