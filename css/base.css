@@ -67,6 +67,12 @@ a { color: inherit; }
 .auth-control button { border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 6px; padding: 6px 10px; font: 600 14px Inter, sans-serif; cursor: pointer; }
 .auth-control .auth-status { color: var(--mut); }
 
+.notes-list, .cook-log-list { list-style: none; padding: 0; margin: 0 0 10px; }
+.notes-list li, .cook-log-list li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+#note-form { display: flex; gap: 8px; }
+#note-input { flex: 1; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 16px Inter, sans-serif; }
+.made-it-status { color: var(--mut); margin-left: 8px; }
+
 /* index page */
 .tags-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .tags-bar button { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 4px 10px; font: 600 14px Inter, sans-serif; cursor: pointer; }
