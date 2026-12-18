@@ -9,8 +9,27 @@
 <link rel="stylesheet" href="css/base.css">
 </head>
 <body>
-<h1>Recipe</h1>
-<p>Recipe detail loads here.</p>
+<header class="band recipe-header">
+  <a href="index.html">← All recipes</a>
+  <h1 id="title"></h1>
+  <div id="presets" class="presets"></div>
+  <p id="warnings" class="warnings" hidden></p>
+</header>
+<main class="band">
+  <section>
+    <h2>Ingredients</h2>
+    <div class="view-toggle">
+      <button id="view-section" aria-pressed="true">By section</button>
+      <button id="view-shopping" aria-pressed="false">Shopping list</button>
+    </div>
+    <div id="ingredients"></div>
+  </section>
+  <section>
+    <h2>Method</h2>
+    <div id="method"></div>
+  </section>
+</main>
+<script type="module" src="js/recipe.js"></script>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
