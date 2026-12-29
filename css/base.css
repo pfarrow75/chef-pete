@@ -63,9 +63,10 @@ a { color: inherit; }
 .band { padding: clamp(16px, 4vw, 32px); }
 
 .auth-control { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.9em; }
-.auth-control input[type="email"] { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: 14px Inter, sans-serif; }
+.auth-control input[type="email"], .auth-control .paste-link-input { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: 14px Inter, sans-serif; }
 .auth-control button { border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 6px; padding: 6px 10px; font: 600 14px Inter, sans-serif; cursor: pointer; }
 .auth-control .auth-status { color: var(--mut); }
+.auth-control .paste-link-label { flex-basis: 100%; margin: 4px 0 0; color: var(--mut); font-size: 0.9em; }
 
 .notes-list, .cook-log-list { list-style: none; padding: 0; margin: 0 0 10px; }
 .notes-list li, .cook-log-list li { padding: 8px 0; border-bottom: 1px solid var(--line); }

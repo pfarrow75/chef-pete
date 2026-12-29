@@ -71,3 +71,35 @@ test('renderAuthControl shows "Signed in as <email>" and a working sign-out butt
   assert.match(container.textContent, /Email me a sign-in link/);
   unsubscribe();
 });
+
+test('pasting a sign-in link completes sign-in (iOS: installed PWA and Safari don\'t share storage, so the emailed link often opens in Safari instead of the home-screen app)', async () => {
+  const email = 'grace@example.com';
+  await requestSignInLink(auth, email);
+  const oobLink = await fetchOobLinkFor(email);
+
+  const doc = makeDoc();
+  const container = doc.getElementById('root');
+  renderAuthControl(doc, container, auth, null);
+
+  const statesSeen = [];
+  const unsubscribe = wireAuthControl(doc, container, auth, (u) => statesSeen.push(u ? u.email : null));
+
+  container.querySelector('.paste-link-input').value = oobLink;
+  container.querySelector('.paste-link-btn').click();
+  await new Promise((resolve) => setTimeout(resolve, 300));
+
+  assert.equal(statesSeen[statesSeen.length - 1], email);
+  unsubscribe();
+});
+
+test('pasting garbage into the link field shows an error instead of failing silently', async () => {
+  const doc = makeDoc();
+  const container = doc.getElementById('root');
+  renderAuthControl(doc, container, auth, null);
+
+  container.querySelector('.paste-link-input').value = 'not a real link';
+  container.querySelector('.paste-link-btn').click();
+  await new Promise((resolve) => setTimeout(resolve, 100));
+
+  assert.match(container.querySelector('.auth-status').textContent, /doesn't look like|valid/i);
+});
