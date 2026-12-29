@@ -27,7 +27,7 @@ jobs:
       - name: Build site directory (app files only — no source, tests, or git history)
         run: |
           mkdir _site
-          cp index.html recipe.html manifest.webmanifest sw.js _site/
+          cp index.html recipe.html signin.html manifest.webmanifest sw.js _site/
           cp -r css icons js fonts vendor recipes _site/
 
       - name: Inject Firebase API key
