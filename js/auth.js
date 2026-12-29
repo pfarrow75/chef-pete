@@ -6,7 +6,7 @@ import {
 } from '@firebase/auth';
 
 const SIGN_IN_EMAIL_KEY = 'chefpete-sign-in-email';
-const CONTINUE_URL = 'https://pfarrow75.github.io/chef-pete/index.html';
+const CONTINUE_URL = 'https://pfarrow75.github.io/chef-pete/signin.html';
 
 export async function requestSignInLink(auth, email) {
   await sendSignInLinkToEmail(auth, email, {

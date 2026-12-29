@@ -4,7 +4,7 @@ import { isRecipeRequest, shellMatchOptions } from './js/sw-routes.js';
 // the cache is named from it, so a new version re-installs and replaces
 // the old cached files. Without this, an installed phone never sees a fix
 // (review finding I6).
-const VERSION = 'v11';
+const VERSION = 'v12';
 const SHELL_CACHE = `chefpete-shell-${VERSION}`;
 const RECIPE_CACHE = 'chefpete-recipes-v1';
 
@@ -12,6 +12,7 @@ const SHELL_FILES = [
   './',
   'index.html',
   'recipe.html',
+  'signin.html',
   'manifest.webmanifest',
   'css/base.css',
   'icons/icon-192.png',
@@ -29,11 +30,13 @@ const SHELL_FILES = [
   'js/firebase-client.js',
   'js/auth.js',
   'js/auth-ui.js',
+  'js/signin.js',
   'js/recipe-data.js',
   'js/components/card.js',
   'js/components/ingredient-row.js',
   'js/components/servings-picker.js',
   'js/components/notes.js',
+  'js/components/tag-filter.js',
   'fonts/archivo-800.woff2',
   'fonts/inter-400.woff2',
   'fonts/inter-600.woff2',

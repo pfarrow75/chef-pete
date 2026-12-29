@@ -10,7 +10,7 @@ import {
 
 const PROJECT_ID = 'chef-pete';
 const EMULATOR_URL = 'http://127.0.0.1:9099';
-const CONTINUE_URL = 'https://pfarrow75.github.io/chef-pete/index.html';
+const CONTINUE_URL = 'https://pfarrow75.github.io/chef-pete/signin.html';
 
 let auth;
 
@@ -55,7 +55,7 @@ test('requestSignInLink calls sendSignInLinkToEmail with the real deployed origi
 });
 
 test('completeSignInIfLinkPresent returns null for a URL with no sign-in-link params', async () => {
-  const result = await completeSignInIfLinkPresent(auth, 'https://pfarrow75.github.io/chef-pete/index.html');
+  const result = await completeSignInIfLinkPresent(auth, 'https://pfarrow75.github.io/chef-pete/signin.html');
   assert.equal(result, null);
 });
 

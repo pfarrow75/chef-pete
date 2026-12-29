@@ -2,22 +2,7 @@ import { filterRecipes, uniqueTags } from './list.js';
 import { OFFLINE_MESSAGE, renderMessage } from './render-helpers.js';
 import { getRecipeIndex } from './recipe-data.js';
 import { renderRecipeCard } from './components/card.js';
-
-function renderTags(doc, tags, container, onPick, active) {
-  container.innerHTML = '';
-  const allBtn = doc.createElement('button');
-  allBtn.textContent = 'All';
-  allBtn.setAttribute('aria-pressed', String(!active));
-  allBtn.addEventListener('click', () => onPick(null));
-  container.appendChild(allBtn);
-  for (const tag of tags) {
-    const btn = doc.createElement('button');
-    btn.textContent = tag;
-    btn.setAttribute('aria-pressed', String(tag === active));
-    btn.addEventListener('click', () => onPick(tag));
-    container.appendChild(btn);
-  }
-}
+import { renderTagFilter } from './components/tag-filter.js';
 
 function renderCards(doc, recipes, container) {
   container.innerHTML = '';
@@ -50,15 +35,11 @@ export async function initApp(doc, fetchImpl) {
     const refresh = () => {
       const filtered = filterRecipes(recipes, { query: searchEl.value, tag: activeTag });
       renderCards(doc, filtered, listEl);
-      renderTags(
-        doc,
-        uniqueTags(recipes),
-        tagsEl,
-        (tag) => {
+      tagsEl.replaceChildren(
+        renderTagFilter(doc, uniqueTags(recipes), activeTag, (tag) => {
           activeTag = tag;
           refresh();
-        },
-        activeTag
+        })
       );
     };
 
@@ -70,20 +51,23 @@ export async function initApp(doc, fetchImpl) {
     // Dynamically imported, and after recipe browsing is already up, so a
     // failure anywhere in Firebase's ~2.3MB module graph can't blank the
     // page for recipe browsing, which doesn't need it (review finding I8).
+    // Sign-in itself lives entirely on its own page (signin.html) now —
+    // this just reflects current status on the small account icon.
     try {
-      const [{ getFirebaseAuth }, { completeSignInIfLinkPresent }, { wireAuthControl }] = await Promise.all([
+      const [{ getFirebaseAuth }, { onAuthStateChange }] = await Promise.all([
         import('./firebase-client.js'),
         import('./auth.js'),
-        import('./auth-ui.js'),
       ]);
       const auth = getFirebaseAuth();
       await auth.authStateReady();
-      await completeSignInIfLinkPresent(auth, location.href).catch((err) => {
-        console.error('chefpete: completeSignInIfLinkPresent failed', err);
+      const accountIcon = doc.getElementById('account-icon');
+      onAuthStateChange(auth, (user) => {
+        if (!accountIcon) return;
+        accountIcon.classList.toggle('signed-in', Boolean(user));
+        accountIcon.setAttribute('aria-label', user ? `Account — signed in as ${user.email}` : 'Sign in');
       });
-      wireAuthControl(doc, doc.getElementById('auth-control'), auth);
     } catch (err) {
-      console.error('chefpete: Firebase failed to load; sign-in unavailable', err);
+      console.error('chefpete: Firebase failed to load; account status unavailable', err);
     }
   }
 }

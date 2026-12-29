@@ -6,7 +6,9 @@ globalThis.__CHEFPETE_TEST__ = true;
 const { initApp } = await import('../js/app.js');
 
 function makeDom() {
-  return new JSDOM('<div id="list"></div><input id="search"><div id="tags"></div>').window.document;
+  return new JSDOM(
+    '<a id="account-icon"></a><div id="list"></div><input id="search"><div id="tags"></div>'
+  ).window.document;
 }
 
 test('renders an explicit message when the recipes fetch fails (review finding C2 / Review Focus #4)', async () => {
@@ -38,18 +40,20 @@ test('renders a card per recipe on success, and an empty-state message for a que
   assert.match(doc.getElementById('list').textContent, /No recipes match/);
 });
 
-test('clicking a tag filters the list, and clicking "All" clears it', async () => {
+test('selecting a tag in the category dropdown filters the list, and selecting "All categories" clears it', async () => {
   const doc = makeDom();
   const recipes = [
     { id: 'a', title: 'Chicken Piccata', tags: ['chicken'], heroColor: '#111' },
     { id: 'b', title: 'Parmesan Risotto', tags: ['vegetarian'], heroColor: '#222' },
   ];
   await initApp(doc, async () => ({ ok: true, json: async () => recipes }));
-  const [, chickenTagBtn] = [...doc.querySelectorAll('#tags button')];
-  chickenTagBtn.click();
+  const select = doc.querySelector('#tags select');
+
+  select.value = 'chicken';
+  select.dispatchEvent(new doc.defaultView.Event('change'));
   assert.equal(doc.querySelectorAll('.card').length, 1);
 
-  const [allBtn] = doc.querySelectorAll('#tags button');
-  allBtn.click();
+  select.value = '';
+  select.dispatchEvent(new doc.defaultView.Event('change'));
   assert.equal(doc.querySelectorAll('.card').length, 2);
 });

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2d6a4f">
+<title>Chef Pete — Sign in</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+<header class="band">
+  <a href="index.html">← All recipes</a>
+  <h1>Sign in</h1>
+</header>
+<main class="band">
+  <div id="auth-page" class="auth-control"></div>
+</main>
+<script type="importmap">
+{"imports": {
+  "@firebase/app": "./vendor/firebase/app/index.esm.js",
+  "@firebase/auth": "./vendor/firebase/auth/index.js",
+  "@firebase/firestore": "./vendor/firebase/firestore/index.esm.js",
+  "@firebase/component": "./vendor/firebase/component/index.esm.js",
+  "@firebase/logger": "./vendor/firebase/logger/index.esm.js",
+  "@firebase/util": "./vendor/firebase/util/index.esm.js",
+  "idb": "./vendor/firebase/idb/index.js",
+  "tslib": "./vendor/firebase/tslib/tslib.es6.js",
+  "@firebase/webchannel-wrapper/bloom-blob": "./vendor/firebase/webchannel-wrapper/bloom-blob.js",
+  "@firebase/webchannel-wrapper/webchannel-blob": "./vendor/firebase/webchannel-wrapper/webchannel-blob.js",
+  "re2js": "./vendor/firebase/re2js/index.js"
+}}
+</script>
+<script type="module" src="js/signin.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js', { type: 'module' }).then((reg) => reg.update());
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
+}
+</script>
+</body>
+</html>

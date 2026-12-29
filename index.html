@@ -13,10 +13,17 @@
 </head>
 <body>
 <header class="band">
-  <h1>Chef Pete</h1>
-  <div id="auth-control" class="auth-control"></div>
+  <div class="header-top">
+    <h1>Chef Pete</h1>
+    <a id="account-icon" class="account-icon" href="signin.html" aria-label="Sign in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+      </svg>
+    </a>
+  </div>
   <input id="search" type="search" placeholder="Search recipes or tags…" aria-label="Search recipes">
-  <div id="tags" class="tags-bar"></div>
+  <div id="tags"></div>
 </header>
 <main id="list" class="band"></main>
 <script type="importmap">
