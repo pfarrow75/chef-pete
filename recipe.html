@@ -64,7 +64,13 @@
 <script type="module" src="js/recipe.js"></script>
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js', { type: 'module' });
+  navigator.serviceWorker.register('sw.js', { type: 'module' }).then((reg) => reg.update());
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
 }
 </script>
 </body>
